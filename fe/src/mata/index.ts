@@ -8,3 +8,4 @@ export * from './mata';
 export * from './tutorial';
 export * from './model';
 export * from './evaluasi';
+export * from './cahaya';

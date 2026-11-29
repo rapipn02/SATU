@@ -1,5 +1,5 @@
 /**
- * Komponen tampilan yang meniru aplikasi Android SATU (peran Wali Murid):
+ * Komponen tampilan yang meniru aplikasi Android RupaKata (peran Wali Murid):
  * MascotHeader, CardContainer, PrimaryButton/SecondaryButton, CustomTextField, ikon, bottom navigation,
  * CustomAppPopup, TopToastBanner, progress bar. Warna dan ukuran diambil dari ui/theme dan ui/components.
  */

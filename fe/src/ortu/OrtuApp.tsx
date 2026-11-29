@@ -1,11 +1,15 @@
+import { api } from '../api'
+import { HALAMAN } from '../screens/Kategori'
+import { TITIK } from '../screens/Peta'
+import { TebakBibir } from '../TebakBibir'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Beranda, TugasHariIni } from './Beranda'
-import { apiOrtu, muatSesi, siapkanLatihan, simpanSesi, type Anak, type ItemLatihan, type ItemTugas, type SesiOrtu, type Tugas } from './data'
+import { apiOrtu, cacheOrtu, muatSesi, siapkanLatihan, simpanSesi, type Anak, type ItemLatihan, type ItemTugas, type SesiOrtu, type Tugas } from './data'
 import { Latihan } from './Latihan'
 import { Aktivasi, Login } from './Masuk'
 import { Pipit } from './Pipit'
 import { Akun, Laporan, Progress } from './Progres'
-import { Header, Kartu, NavBawah, Toast, type DataToast, type Tab } from './ui'
+import { Header, IkonChevron, Kartu, NavBawah, Toast, type DataToast, type Tab } from './ui'
 
 function layarPenuh() {
   const terpasang = matchMedia('(display-mode: standalone)').matches
@@ -32,9 +36,9 @@ export function OrtuApp() {
       tag('meta', { name: 'theme-color', content: '#F7CB50' }),
       tag('meta', { name: 'mobile-web-app-capable', content: 'yes' }),
       tag('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }),
-      tag('meta', { name: 'apple-mobile-web-app-title', content: 'SATU' }),
+      tag('meta', { name: 'apple-mobile-web-app-title', content: 'RupaKata' }),
     )
-    document.title = 'SATU untuk Orang Tua'
+    document.title = 'RupaKata untuk Orang Tua'
   }, [])
 
   // Sudah masuk = layar penuh. Browser hanya mengizinkannya dari sentuhan, jadi dipicu saat login
@@ -56,6 +60,7 @@ export function OrtuApp() {
     keLogin()
   }
   const keluar = useCallback(() => {
+    cacheOrtu.kosongkan()
     simpanSesi(null)
     setSesi(null)
   }, [])
@@ -72,6 +77,8 @@ type Layar =
   | { jenis: 'tugas'; tugas: Tugas }
   | { jenis: 'laporan' }
   | { jenis: 'latihan'; token: string; items: ItemLatihan[] }
+  | { jenis: 'tebakLevel' }
+  | { jenis: 'tebak'; token: string; level: (typeof TITIK)[number] }
 
 function Utama({ sesi, keluar }: { sesi: SesiOrtu; keluar: () => void }) {
   const apiO = useMemo(() => apiOrtu(sesi, keluar), [sesi, keluar])
@@ -104,11 +111,45 @@ function Utama({ sesi, keluar }: { sesi: SesiOrtu; keluar: () => void }) {
   }
 
   const kembali = () => setLayar({ jenis: 'tab' })
+  // Tebak Bibir memakai token latihan rumah anak (sumber 'home'), sama seperti latihan PR.
+  async function mulaiTebak(level: (typeof TITIK)[number]) {
+    if (!sekarang) return
+    try {
+      const { token } = await api<{ token: string }>(`/parent/children/${sekarang.id}/practice-token`, { token: sesi.token, method: 'POST' })
+      setLayar({ jenis: 'tebak', token, level })
+    } catch (e) {
+      setToast({ judul: 'Gagal Memulai', pesan: (e as Error).message })
+    }
+  }
   let isi
   if (!anak) isi = <Header judul="Memuat..."><Kartu><p className="m-teks">Memuat data anak…</p></Kartu></Header>
   else if (!sekarang) isi = <Header judul="Belum Ada Anak"><Kartu><p className="m-teks">Belum ada anak yang tertaut ke akun ini. Hubungi guru kelas.</p></Kartu></Header>
   else if (layar.jenis === 'latihan') {
-    isi = <Latihan token={layar.token} items={layar.items} onKembali={() => { kembali(); setSegar((n) => n + 1); muatAnak() }} />
+    isi = <Latihan token={layar.token} items={layar.items} onKembali={() => { cacheOrtu.kosongkan(); kembali(); setSegar((n) => n + 1); muatAnak() }} />
+  } else if (layar.jenis === 'tebakLevel') {
+    isi = (
+      <Header judul="Tebak Bibir" onKembali={kembali}>
+        <p className="m-teks">Pilih level. {sekarang.nickname} menonton bibir bergerak (tanpa suara), lalu memilih apa yang diucapkan.</p>
+        {TITIK.map((t, i) => (
+          <Kartu key={t.kategori} onClick={() => void mulaiTebak(t)}>
+            <div className="m-baris">
+              <div>
+                <b className="m-teks-besar">Level {i + 1}: {t.nama}</b>
+                <p className="m-teks">{(HALAMAN[t.kategori] ?? []).map((h) => h.label).join(' - ')}</p>
+              </div>
+              <IkonChevron />
+            </div>
+          </Kartu>
+        ))}
+      </Header>
+    )
+  } else if (layar.jenis === 'tebak') {
+    isi = (
+      <Header judul="Tebak Bibir" onKembali={() => setLayar({ jenis: 'tebakLevel' })}>
+        <TebakBibir token={layar.token} soal={HALAMAN[layar.level.kategori] ?? []} judul={layar.level.nama}
+          onSelesai={() => setLayar({ jenis: 'tebakLevel' })} />
+      </Header>
+    )
   } else if (layar.jenis === 'tugas') {
     isi = <TugasHariIni tugas={layar.tugas} onPilih={(i) => void mulai(layar.tugas, i)} onKembali={kembali} />
   } else if (layar.jenis === 'laporan') {
@@ -125,6 +166,7 @@ function Utama({ sesi, keluar }: { sesi: SesiOrtu; keluar: () => void }) {
             onBukaTugas={(t) => setLayar({ jenis: 'tugas', tugas: t })}
             onMulai={(t, i) => void mulai(t, i)}
             onProgress={() => setTab('progress')}
+            onTebak={() => setLayar({ jenis: 'tebakLevel' })}
           />
         )}
         {tab === 'progress' && <Progress apiO={apiO} anak={sekarang} onLaporan={() => setLayar({ jenis: 'laporan' })} />}

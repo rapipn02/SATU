@@ -25,11 +25,13 @@ export const HALAMAN: Record<string, { label: string; id: string }[]> = {
 }
 
 export function Kategori({
-  kategori, levels, onPick, onBack,
+  kategori, levels, onPick, onTebak, onBack,
 }: {
   kategori: string
   levels: LevelView[]
   onPick: (items: LevelItem[]) => void
+  /** Tebak Bibir untuk level ini (membaca bibir). */
+  onTebak: (soal: { id: string; label: string }[]) => void
   onBack: () => void
 }) {
   // id latihan -> latihan + apakah levelnya terbuka untuk anak ini
@@ -67,6 +69,9 @@ export function Kategori({
               )
             })}
           </div>
+          <button className="tombol-tebak" onClick={() => onTebak(HALAMAN[kategori] ?? [])}>
+            <span aria-hidden="true">👀</span> Tebak Bibir
+          </button>
         </div>
       </div>
     </div>

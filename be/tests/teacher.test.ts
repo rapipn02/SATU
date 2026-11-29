@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Db } from "../src/db";
+import { lupakanSemua } from "../src/lib/ml-client";
 import { fakeMl, fixtures } from "./fake-ml";
 import {
   activeParent, api, attempt, bearer, newClass, FAILED, ONE_STAR, registerStudent, setupTestDb, studentToken, THREE_STARS, TWO_STARS,
@@ -145,6 +146,7 @@ describe("monitoring dan ringkasan AI", () => {
     expect(ai).toMatchObject({ source: "ai", summary: fixtures.kelas_ringkasan.ringkasan });
     expect(fakeMl.callsTo("POST", /^\/kelas\/ringkasan$/)[0].body.anak).toEqual([expect.objectContaining({ nama: "Raka" })]);
 
+    lupakanSemua(); // ringkasan tersimpan dari panggilan pertama tidak dipakai di tes cadangan
     fakeMl.mode = "down";
     const cls = (await api().get("/api/ai/class/insight").set(bearer(teacher))).body;
     expect(cls.source).toBe("fallback");

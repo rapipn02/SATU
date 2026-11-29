@@ -8,8 +8,10 @@ import { db } from "../db";
 import { ITEM_PETA } from "../lib/peta";
 import { classroomOf } from "./accounts";
 import { studentInsight } from "./ai";
-import { learningChart } from "./dashboard";
+import { learningChart, tahapAnak } from "./dashboard";
 import { adventureMap, streakOf } from "./practice";
+import { soundStatus } from "./sounds-status";
+import { soundList } from "../lib/sounds";
 
 /** Map pages on the child's web, 5 exercises each (same order as ITEM_PETA). */
 const LEVELS = ["Huruf Vokal", "Huruf Konsonan", "Suku Kata", "Kata 2 Suku Kata"].map((name, i) => ({
@@ -24,19 +26,21 @@ const LIGHT = "#F3E3D3";
 type Child = { id: string; nickname: string; totalPoints: number };
 
 async function childData(teacherId: string, child: Child, days: number) {
-  const [map, chart, streak, ai] = await Promise.all([
+  const [map, chart, streak, ai, sounds] = await Promise.all([
     adventureMap(child.id),
     learningChart(child.id, days),
     streakOf(child.id),
     studentInsight(teacherId, child.id).catch(() => null), // AI down: the PDF still prints without the note
+    soundStatus(child.id),
   ]);
+  const tahap = await tahapAnak(child.id, sounds.status);
   const items = new Map(map.flatMap((l) => l.items.map((i) => [i.id, i] as const)));
   const levels = LEVELS.map((l) => {
     const list = l.items.map((id) => ({ text: items.get(id)?.text ?? id.slice(3), stars: items.get(id)?.bestStars ?? 0 }));
     const done = list.filter((i) => i.stars > 0).length;
     return { name: l.name, list, done, pct: Math.round((done * 100) / list.length) };
   });
-  return { child, levels, chart, streak, ai };
+  return { child, levels, chart, streak, ai, tahap };
 }
 
 type Data = Awaited<ReturnType<typeof childData>>;
@@ -82,6 +86,27 @@ function childPage(doc: PDFKit.PDFDocument, d: Data, classroom: string, printed:
     doc.moveDown(0.5);
   }
   doc.fontSize(8).fillColor(GREY).text("Angka* = bintang terbaik (1-3); - = belum bisa. Satu latihan dianggap bisa setelah dapat minimal 1 bintang.", left);
+  doc.fontSize(10).fillColor("black");
+
+  heading(doc, "Tahap Usia Mendengar");
+  const t = d.tahap;
+  if (!t.usiaMendengar) {
+    doc.fillColor(GREY).text("Isi tanggal lahir atau tanggal mulai alat bantu dengar untuk membandingkan dengan tahap usia.");
+  } else {
+    const dasar = t.usiaMendengar.dasar === "alat_dengar" ? "sejak memakai alat bantu dengar" : "dari tanggal lahir";
+    doc.text(`Usia mendengar: ${t.usiaMendengar.tahun} tahun (${dasar}).`);
+    doc.text(
+      t.bunyiTertinggal.length
+        ? `Bunyi yang biasanya sudah dikuasai di usia ini tetapi belum: ${soundList(t.bunyiTertinggal)}. Prioritaskan di tugas.`
+        : "Semua bunyi sesuai tahap usianya sudah dikuasai.",
+    );
+  }
+  doc.fillColor("black").text(
+    t.kualitasData
+      ? `Kualitas data: ${t.kualitasData.persenLayak}% dari ${t.kualitasData.dicatat} latihan (30 hari) dalam kondisi layak (cahaya cukup, jarak pas, tidak bising).`
+      : "Kualitas data: belum ada catatan kondisi latihan.",
+  );
+  doc.fontSize(8).fillColor(GREY).text("Tahap usia = acuan awal dari studi pemerolehan bunyi anak, bukan diagnosis.", left);
   doc.fontSize(10).fillColor("black");
 
   heading(doc, "Perkembangan Bicara per Hari");

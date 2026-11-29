@@ -1,3 +1,5 @@
+import { DeteksiVad } from './vad';
+
 /** Kenyaringan (RMS) dari satu potong sinyal suara. */
 export function hitungRms(sampel: Float32Array): number {
   if (sampel.length === 0) return 0;
@@ -51,6 +53,12 @@ export class PenentuSuara {
     return Math.max(this.kebisingan * this.opsi.faktor, this.opsi.ambangMin);
   }
 
+  /** Ruangan terlalu bising (hasil kalibrasi): anak harus berteriak agar terdeteksi. */
+  // ponytail: batas kasar 2x ambangMin; atur dari data kondisi sesi nyata.
+  get ruangBising(): boolean {
+    return this.kebisingan > this.opsi.ambangMin * 2;
+  }
+
   perbarui(rms: number, t: number): boolean {
     if (rms > this.ambang) this.terakhirAda = t;
     return t - this.terakhirAda <= this.opsi.tahanMs;
@@ -74,6 +82,7 @@ export class DeteksiSuara {
   private konteks: AudioContext | null = null;
   private analis: AnalyserNode | null = null;
   private penyangga: Float32Array<ArrayBuffer> | null = null;
+  private readonly vad = new DeteksiVad();
   readonly penentu: PenentuSuara;
 
   constructor(opsi: OpsiSuara = OPSI_SUARA) {
@@ -87,7 +96,18 @@ export class DeteksiSuara {
     this.analis = this.konteks.createAnalyser();
     this.analis.fftSize = 1024;
     this.penyangga = new Float32Array(this.analis.fftSize);
-    this.konteks.createMediaStreamSource(aliran).connect(this.analis);
+    const sumber = this.konteks.createMediaStreamSource(aliran);
+    sumber.connect(this.analis);
+    void this.vad.mulai(this.konteks, sumber); // dimuat di latar; tidak menahan kamera
+  }
+
+  /** Peluang suara manusia 0-1 dari RNNoise (0 kalau VAD tidak jalan). */
+  get peluangSuara(): number {
+    return this.vad.peluang;
+  }
+
+  get vadAktif(): boolean {
+    return this.vad.aktif;
   }
 
   get aktif(): boolean {
@@ -120,6 +140,7 @@ export class DeteksiSuara {
   }
 
   async berhenti(): Promise<void> {
+    this.vad.berhenti();
     await this.konteks?.close();
     this.konteks = null;
     this.analis = null;

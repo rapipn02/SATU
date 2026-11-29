@@ -8,6 +8,30 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Cache GET singkat untuk aplikasi guru dan orang tua: pindah tab / kembali tidak menunggu server lagi,
+ * dan permintaan sama yang bersamaan cukup dikirim sekali. Kirim data (POST/PUT/PATCH) = cache dikosongkan
+ * supaya yang tampil selalu terbaru setelah guru/ortu mengubah sesuatu.
+ */
+export function buatCache(ttlMs = 30_000) {
+  const simpan = new Map<string, { t: number; janji: Promise<unknown> }>()
+  return {
+    lewat<T>(path: string, opts: { method?: string; body?: unknown }, panggil: () => Promise<T>): Promise<T> {
+      if ((opts.method ?? (opts.body ? 'POST' : 'GET')) !== 'GET') {
+        simpan.clear()
+        return panggil()
+      }
+      const ada = simpan.get(path)
+      if (ada && Date.now() - ada.t < ttlMs) return ada.janji as Promise<T>
+      const janji = panggil()
+      simpan.set(path, { t: Date.now(), janji })
+      janji.catch(() => simpan.delete(path))
+      return janji
+    },
+    kosongkan: () => simpan.clear(),
+  }
+}
+
 export async function api<T>(
   path: string,
   opts: { method?: string; body?: unknown; token?: string } = {},

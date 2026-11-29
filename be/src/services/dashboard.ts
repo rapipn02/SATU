@@ -5,6 +5,41 @@ import { classroomOf, ownedStudent } from "./accounts";
 import { homeworkForStudent } from "./homework";
 import { adventureMap, streakOf } from "./practice";
 import { classSounds, soundStatus } from "./sounds-status";
+import { bunyiTertinggal, usiaMendengar } from "../lib/tahap-bunyi";
+
+/**
+ * Usia mendengar, bunyi yang tertinggal dari tahap usianya, dan kualitas data latihan 30 hari
+ * (% percobaan dengan cahaya cukup, jarak pas, ruangan tidak bising). Percobaan tanpa data kondisi
+ * (klien lama) tidak dihitung.
+ */
+export async function tahapAnak(studentId: string, status: Record<string, string>) {
+  const { rows } = await db().query<{
+    birthDate: string | null;
+    hearingAidSince: string | null;
+    dicatat: number;
+    layak: number;
+  }>(
+    `select s.birth_date as "birthDate", s.hearing_aid_since as "hearingAidSince",
+            count(a.conditions)::int as dicatat,
+            count(*) filter (where a.conditions->>'cahaya' = 'ok'
+                               and (a.conditions->>'kedekatan')::numeric >= 0.2
+                               and a.conditions->>'bising' = 'false')::int as layak
+       from students s
+       left join attempts a on a.student_id = s.id and a.created_at >= now() - interval '30 days'
+      where s.id = $1
+      group by s.id`,
+    [studentId],
+  );
+  const r = rows[0];
+  const usia = r ? usiaMendengar(r) : null;
+  return {
+    tanggalLahir: r?.birthDate ?? null, // kolom date dibaca sebagai teks YYYY-MM-DD (lihat TYPE_PARSERS)
+    mulaiAlatDengar: r?.hearingAidSince ?? null,
+    usiaMendengar: usia,
+    bunyiTertinggal: usia ? bunyiTertinggal(usia.tahun, status) : [],
+    kualitasData: r && r.dicatat > 0 ? { persenLayak: Math.round((r.layak / r.dicatat) * 100), dicatat: r.dicatat } : null,
+  };
+}
 
 export async function classSoundTable(teacherId: string, classroomId?: string) {
   const classroom = await classroomOf(teacherId, classroomId);
@@ -80,14 +115,15 @@ export async function studentDetail(teacherId: string, studentId: string) {
       [studentId],
     ),
   ]);
-  const { rows: points } = await db().query<{ totalPoints: number; maxLevel: number | null }>(
-    `select total_points as "totalPoints", max_level as "maxLevel" from students where id = $1`,
+  const { rows: points } = await db().query<{ totalPoints: number; maxLevel: number | null; parentWhatsapp: string | null }>(
+    `select total_points as "totalPoints", max_level as "maxLevel", parent_whatsapp as "parentWhatsapp" from students where id = $1`,
     [studentId],
   );
   return {
-    student: { id: student.id, nickname: student.nickname, photoUrl: student.photoUrl, isLocked: student.isLocked, maxLevel: points[0].maxLevel },
+    student: { id: student.id, nickname: student.nickname, photoUrl: student.photoUrl, isLocked: student.isLocked, maxLevel: points[0].maxLevel, parentWhatsapp: points[0].parentWhatsapp },
     totalPoints: points[0].totalPoints,
     ...sounds, // status, cleared, canDo, source
+    ...(await tahapAnak(studentId, sounds.status)), // usiaMendengar, bunyiTertinggal, kualitasData
     practiceDays7: days.rows[0].days,
     streak,
     levels,

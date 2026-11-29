@@ -14,5 +14,10 @@ process.env.AI_LLM_TIMEOUT_MS = "1500";
 // The ML service is faked (answers recorded from the real one); this also sets AI_URL.
 await fakeMl.start();
 
-beforeEach(() => fakeMl.reset());
+beforeEach(async () => {
+  fakeMl.reset();
+  // Jawaban LLM tersimpan dari tes sebelumnya tidak boleh bocor. Diimpor di sini (bukan di atas)
+  // supaya config.ts baru dibaca setelah variabel lingkungan di atas diisi.
+  (await import("../src/lib/ml-client")).lupakanSemua();
+});
 afterAll(() => fakeMl.stop());

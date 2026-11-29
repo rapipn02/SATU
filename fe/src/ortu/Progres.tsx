@@ -1,10 +1,8 @@
-import { CategoryScale, Chart, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip } from 'chart.js'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { GrafikAkurasi } from '../grafik'
 import type { Anak, Grafik, LaporanMingguan, LevelPeta, SesiOrtu, Streak, Tugas } from './data'
 import { bintangPeta, KartuStatus, KATEGORI, statusLatihan, type Api } from './Beranda'
 import { Bar, Header, IkonAkun, Kartu, Tombol } from './ui'
-
-Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip)
 
 /** ParentProgressScreen: Sudah Bisa (3 bintang) dan Hampir Bisa (1-2 bintang) dari peta anak. */
 export function Progress({ apiO, anak, onLaporan }: { apiO: Api; anak: Anak; onLaporan: () => void }) {
@@ -19,64 +17,6 @@ export function Progress({ apiO, anak, onLaporan }: { apiO: Api; anak: Anak; onL
       </div>
     </Header>
   )
-}
-
-// Kuning tua (kontras 3:1 di atas putih) untuk garis; kuning tema untuk isian di bawah garis.
-const GARIS = '#b07c00'
-
-/** Akurasi bicara per hari (Chart.js). Hari tanpa latihan = celah, bukan 0%. */
-function GrafikAkurasi({ g }: { g: Grafik }) {
-  const kanvas = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const latihan = g.series.attempts
-    const grafik = new Chart(kanvas.current!, {
-      type: 'line',
-      data: {
-        labels: g.labels.map((l) => l.split(' ')[0]),
-        datasets: [{
-          data: g.series.accuracy.map((v, i) => (latihan[i] ? v : null)),
-          borderColor: GARIS,
-          backgroundColor: 'rgba(247, 203, 80, 0.28)',
-          fill: 'origin',
-          tension: 0.35,
-          borderWidth: 2,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-          pointBackgroundColor: GARIS,
-          pointBorderColor: '#fff',
-          pointBorderWidth: 2,
-        }],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        font: { family: 'Poppins, system-ui, sans-serif' },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#222',
-            displayColors: false,
-            callbacks: {
-              title: (t) => g.labels[t[0].dataIndex],
-              label: (t) => (latihan[t.dataIndex] ? `Akurasi ${t.parsed.y}% · ${latihan[t.dataIndex]} latihan` : 'Tidak latihan'),
-            },
-          },
-        },
-        scales: {
-          y: {
-            min: 0, max: 100,
-            ticks: { stepSize: 50, callback: (v) => `${v}%`, color: '#888', font: { size: 11 } },
-            grid: { color: '#f1ead8' },
-            border: { display: false },
-          },
-          x: { grid: { display: false }, border: { display: false }, ticks: { color: '#888', font: { size: 11 } } },
-        },
-      },
-    })
-    return () => grafik.destroy()
-  }, [g])
-  return <div className="m-grafik"><canvas ref={kanvas} role="img" aria-label="Grafik akurasi bicara per hari" /></div>
 }
 
 /** ParentReportScreen: ringkasan, grafik, penguasaan per level, catatan minggu ini. */

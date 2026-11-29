@@ -55,7 +55,7 @@ export function KartuStatus({ status, memuat, onClick }: { status: { nama: strin
   )
 }
 
-export function Beranda({ apiO, anak, daftarAnak, onPilihAnak, onBukaTugas, onMulai, onProgress }: {
+export function Beranda({ apiO, anak, daftarAnak, onPilihAnak, onBukaTugas, onMulai, onProgress, onTebak }: {
   apiO: Api
   anak: Anak
   daftarAnak: Anak[]
@@ -63,6 +63,8 @@ export function Beranda({ apiO, anak, daftarAnak, onPilihAnak, onBukaTugas, onMu
   onBukaTugas: (t: Tugas) => void
   onMulai: (t: Tugas, item?: ItemTugas) => void
   onProgress: () => void
+  /** Tebak Bibir: latihan memahami ucapan (membaca bibir). */
+  onTebak: () => void
 }) {
   const [tugas, setTugas] = useState<Tugas[] | null>(null)
   const [peta, setPeta] = useState<LevelPeta[] | null>(null)
@@ -106,6 +108,16 @@ export function Beranda({ apiO, anak, daftarAnak, onPilihAnak, onBukaTugas, onMu
         )}
 
         <Tombol disabled={!terbaru} onClick={() => terbaru && onMulai(terbaru)}>Mulai Latihan</Tombol>
+
+        <Kartu onClick={onTebak} className="tb-kartu-ortu">
+          <div className="m-baris">
+            <div>
+              <b className="m-teks-besar"><span aria-hidden="true">👀</span> Tebak Bibir</b>
+              <p className="m-teks">Lihat bibir bergerak, lalu pilih apa yang diucapkan. Melatih {anak.nickname} memahami ucapan orang.</p>
+            </div>
+            <IkonChevron />
+          </div>
+        </Kartu>
 
         {statusLatihan(peta, aktif).map((s) => <KartuStatus key={s.nama} status={s} memuat={peta === null} onClick={onProgress} />)}
       </div>

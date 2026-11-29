@@ -84,18 +84,51 @@ interface Options {
   body?: unknown;
   /** Endpoints that call the LLM get the longer timeout. */
   llm?: boolean;
+  /** Simpan jawaban LLM 10 menit (bawaan: ya untuk llm). Pertanyaan chat tidak disimpan. */
+  simpan?: boolean;
 }
+
+/**
+ * Jawaban LLM (usulan tugas, laporan mingguan, ringkasan) butuh 1-2 detik. Disimpan 10 menit per
+ * permintaan yang sama; dibuang lebih awal saat anak mengirim latihan baru (lupakanAnak).
+ */
+// ponytail: cache per proses (pm2 cluster x4 = 4 cache terpisah); pindah ke DB kalau perlu dibagi.
+const CACHE_LLM_MS = 10 * 60_000;
+const cacheLlm = new Map<string, { t: number; data: unknown }>();
+
+/** Buang jawaban LLM yang menyebut anak ini (dipanggil setelah percobaan baru). */
+export function lupakanAnak(studentId: string): void {
+  for (const kunci of cacheLlm.keys()) if (kunci.includes(studentId)) cacheLlm.delete(kunci);
+}
+
+/** Kosongkan semua jawaban LLM tersimpan (dipakai tes, supaya tiap tes mulai bersih). */
+export const lupakanSemua = () => cacheLlm.clear();
 
 /** GET/POST to the ML service and validate the answer. `null` on any failure. */
 export async function ml<S extends z.ZodType>(
   method: "GET" | "POST" | "PUT",
   path: string,
   schema: S,
-  { body, llm = false }: Options = {},
+  { body, llm = false, simpan: pakaiCache = llm }: Options = {},
 ): Promise<z.infer<S> | null> {
   if (!config.AI_URL) return null;
+  const kunci = pakaiCache ? `${method} ${path} ${JSON.stringify(body ?? null)}` : "";
+  const simpan = pakaiCache ? cacheLlm.get(kunci) : undefined;
+  if (simpan && Date.now() - simpan.t < CACHE_LLM_MS) return simpan.data as z.infer<S>;
+  const hasil = await mlTanpaCache(method, path, schema, body, llm);
+  if (pakaiCache && hasil !== null) cacheLlm.set(kunci, { t: Date.now(), data: hasil });
+  return hasil;
+}
+
+async function mlTanpaCache<S extends z.ZodType>(
+  method: "GET" | "POST" | "PUT",
+  path: string,
+  schema: S,
+  body: unknown,
+  llm: boolean,
+): Promise<z.infer<S> | null> {
   try {
-    const response = await fetch(`${config.AI_URL.replace(/\/$/, "")}${path}`, {
+    const response = await fetch(`${config.AI_URL!.replace(/\/$/, "")}${path}`, {
       method,
       headers: body === undefined ? undefined : { "content-type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ITEM_PETA } from "./lib/peta";
 
 export const email = z.email("Email tidak valid").transform((value) => value.trim().toLowerCase());
 export const password = z
@@ -28,6 +29,7 @@ export const createStudentBody = z.object({
   nickname: z.string().trim().min(1).max(50),
   parentWhatsapp: whatsappNumber.optional(),
   birthDate: z.iso.date().optional(),
+  hearingAidSince: z.iso.date().optional(), // sejak kapan pakai alat bantu dengar/implan
   photoUrl: z.string().max(700_000).optional(), // URL or small data URL (base64) from the camera/gallery
   picturePassword,
   classroomId: z.uuid().optional(), // default: the teacher's first class
@@ -35,6 +37,7 @@ export const createStudentBody = z.object({
 });
 
 export const classroomQuery = z.object({ classroomId: z.uuid().optional() });
+export const analyticsQuery = classroomQuery.extend({ days: z.coerce.number().int().min(7).max(60).default(14) });
 export const createClassroomBody = z.object({ name: z.string().trim().min(1).max(50) });
 
 export const levelCapBody = z.object({ maxLevel: z.int().min(1).max(6).nullable() });
@@ -46,8 +49,10 @@ export const updateStudentBody = z
   .object({
     nickname: z.string().trim().min(1).max(50).optional(),
     photoUrl: z.string().max(700_000).nullable().optional(),
+    birthDate: z.iso.date().nullable().optional(),
+    hearingAidSince: z.iso.date().nullable().optional(),
   })
-  .refine((b) => b.nickname !== undefined || b.photoUrl !== undefined, "Isi nickname atau photoUrl");
+  .refine((b) => Object.values(b).some((v) => v !== undefined), "Isi minimal satu data");
 
 export const createInviteBody = z.object({
   parentName: name,
@@ -69,6 +74,14 @@ export const attemptBody = z.object({
   bintang: z.int().min(1).max(3).optional(),
   poin: z.number().optional(),
   homeworkItemId: z.uuid().optional(),
+  /** Kondisi saat latihan (lampu kesiapan). Opsional: klien lama tidak mengirimnya. */
+  kondisi: z
+    .object({
+      cahaya: z.enum(["ok", "gelap", "silau"]),
+      kedekatan: z.number().min(0).max(2),
+      bising: z.boolean(),
+    })
+    .optional(),
 });
 
 /** The personal lip model from Mata (ModelBibir). Extra fields (e.g. `pembaruan`) are kept. */
@@ -127,3 +140,7 @@ export const createRewardBody = z.object({
   stock: z.int().min(0).nullable().optional(),
   imageUrl: z.string().max(2000).optional(),
 });
+
+/** Tebak Bibir: video `item` diputar, anak memilih `chosen`. Keduanya harus latihan peta. */
+const itemPeta = z.string().refine((v) => ITEM_PETA.includes(v), "Latihan tidak ada di peta");
+export const quizBody = z.object({ item: itemPeta, chosen: itemPeta, ms: z.int().min(0).max(600_000).optional() });

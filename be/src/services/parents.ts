@@ -11,7 +11,7 @@ function inviteLinks(token: string, parentName: string, children: string[], what
   const base = config.INVITE_URL ?? `${config.WEB_URL.replace(/\/$/, "")}/undangan`;
   const inviteUrl = `${base.replace(/\/$/, "")}/${token}`;
   const whatsappText =
-    `Halo ${parentName}, silakan aktifkan akun SATU untuk mendampingi ${children.join(" dan ")} ` +
+    `Halo ${parentName}, silakan aktifkan akun RupaKata untuk mendampingi ${children.join(" dan ")} ` +
     `berlatih bicara di rumah: ${inviteUrl}`;
   return {
     inviteToken: token, // the parent mobile app passes this to GET/POST /invites/:token

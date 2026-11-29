@@ -9,19 +9,19 @@
       "token": "eyJhbGciOiJIUzI1NiIs...",
       "role": "teacher",
       "teacher": {
-        "id": "11c50368-e20c-4b5d-a9d3-ce972667a4b6",
+        "id": "f7754909-53b0-4dc0-8050-c00a3979a7bc",
         "name": "Bu Rina",
         "email": "guru@satu.id"
       },
       "classroom": {
-        "id": "a21e5dc3-515b-4f56-9750-d379c00064e8",
+        "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
         "name": "Kelas 1"
       },
       "classrooms": [
         {
-          "id": "a21e5dc3-515b-4f56-9750-d379c00064e8",
+          "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
           "name": "Kelas 1",
-          "createdAt": "2026-11-14T14:31:10.910Z",
+          "createdAt": "2026-11-29T09:30:13.427Z",
           "studentCount": 0
         }
       ]
@@ -40,16 +40,16 @@
     },
     "status": 201,
     "response": {
-      "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
       "photoUrl": "https://contoh.id/foto/raka.jpg",
       "isLocked": false,
       "parentWhatsapp": "6281234567890",
-      "parentId": "c85fab10-c724-46e7-b2bb-2bc97a7c317b",
+      "parentId": "9c6bed76-5130-4f19-9f82-d409e35d98e4",
       "invite": {
-        "inviteToken": "OfasjShysVAaSfoDwL8yNAqgPhFtE7qp",
-        "inviteUrl": "satu://undangan/OfasjShysVAaSfoDwL8yNAqgPhFtE7qp",
-        "expiresAt": "2026-11-21T14:31:11.065Z"
+        "inviteToken": "5TLGxvC4DQD7FSHH8kEDIjjaTY3sSlY4",
+        "inviteUrl": "satu://undangan/5TLGxvC4DQD7FSHH8kEDIjjaTY3sSlY4",
+        "expiresAt": "2026-12-06T09:30:13.529Z"
       }
     }
   },
@@ -57,9 +57,9 @@
     "status": 200,
     "response": [
       {
-        "id": "a21e5dc3-515b-4f56-9750-d379c00064e8",
+        "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
         "name": "Kelas 1",
-        "createdAt": "2026-11-14T14:31:10.910Z",
+        "createdAt": "2026-11-29T09:30:13.427Z",
         "studentCount": 2
       }
     ]
@@ -70,9 +70,9 @@
     },
     "status": 201,
     "response": {
-      "id": "0e4859fe-b408-40c1-baaa-944e2d0655f7",
+      "id": "ca93f0a8-a2bf-4d9e-a2cc-af73f280b3db",
       "name": "Kelas B",
-      "createdAt": "2026-11-14T14:31:11.134Z",
+      "createdAt": "2026-11-29T09:30:13.595Z",
       "studentCount": 0
     }
   },
@@ -82,7 +82,7 @@
     },
     "status": 200,
     "response": {
-      "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
       "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
       "isLocked": false
@@ -98,7 +98,7 @@
     },
     "status": 200,
     "response": {
-      "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
       "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
       "isLocked": false
@@ -110,14 +110,14 @@
     },
     "status": 200,
     "response": {
-      "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
       "maxLevel": 3
     }
   },
   "post /students/:id/unlock": {
     "status": 200,
     "response": {
-      "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
       "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
       "isLocked": false
@@ -127,13 +127,13 @@
     "status": 200,
     "response": [
       {
-        "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
         "isLocked": false
       },
       {
-        "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+        "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
         "nickname": "Sinta",
         "photoUrl": null,
         "isLocked": false
@@ -142,7 +142,7 @@
   },
   "post /auth/student/login": {
     "request": {
-      "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
       "picturePassword": [
         2,
         5,
@@ -154,7 +154,7 @@
       "token": "eyJhbGciOiJIUzI1NiIs...",
       "role": "student",
       "student": {
-        "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
         "isLocked": false
@@ -1683,6 +1683,18 @@
       }
     ]
   },
+  "post /me/quiz": {
+    "request": {
+      "item": "t1-F",
+      "chosen": "t1-w",
+      "ms": 2400
+    },
+    "status": 201,
+    "response": {
+      "correct": false,
+      "answer": "t1-F"
+    }
+  },
   "post /attempts": {
     "request": {
       "itemId": "t1-a",
@@ -1744,7 +1756,7 @@
   "get /me/student": {
     "status": 200,
     "response": {
-      "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
       "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
       "totalPoints": 40,
@@ -1801,37 +1813,37 @@
         "todayCount": 2,
         "last7Days": [
           {
-            "day": "2026-11-08",
+            "day": "2026-11-23",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-09",
+            "day": "2026-11-24",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-10",
+            "day": "2026-11-25",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-11",
+            "day": "2026-11-26",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-12",
+            "day": "2026-11-27",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-13",
+            "day": "2026-11-28",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-14",
+            "day": "2026-11-29",
             "count": 2,
             "active": false
           }
@@ -1845,7 +1857,7 @@
       "totalPoints": 40,
       "rewards": [
         {
-          "id": "4fc4471d-7cf6-493b-895c-c4529945e06a",
+          "id": "f5f7a221-c855-4f11-a17d-ceecdc9470c1",
           "name": "Stiker bintang",
           "imageUrl": null,
           "costPoints": 30,
@@ -1853,7 +1865,7 @@
           "active": true
         },
         {
-          "id": "3c93d13c-1daf-405a-b642-9974eb0d55bf",
+          "id": "4fdba4b1-ead9-40fa-b449-eb9910ada338",
           "name": "Pensil warna",
           "imageUrl": null,
           "costPoints": 100,
@@ -1861,7 +1873,7 @@
           "active": true
         },
         {
-          "id": "3d479ae4-9058-49fc-b690-cb94ef95dd48",
+          "id": "d5370e62-e3be-4559-af97-bf1fd1b450e5",
           "name": "Buku gambar",
           "imageUrl": null,
           "costPoints": 200,
@@ -1876,11 +1888,11 @@
     "status": 201,
     "response": {
       "redemption": {
-        "id": "1b4b102e-1983-44aa-861d-52b6b465850d",
-        "rewardId": "4fc4471d-7cf6-493b-895c-c4529945e06a",
+        "id": "9c94426b-8263-4f73-88da-dbd2645dbdfd",
+        "rewardId": "f5f7a221-c855-4f11-a17d-ceecdc9470c1",
         "pointsSpent": 30,
         "status": "requested",
-        "createdAt": "2026-11-14T14:31:11.547Z"
+        "createdAt": "2026-11-29T09:30:13.919Z"
       },
       "totalPoints": 10
     }
@@ -1889,37 +1901,37 @@
     "request": {
       "parentName": "Ibu Sari",
       "studentIds": [
-        "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a"
+        "df775ba9-266c-4bef-97a0-759685d1f690"
       ]
     },
     "status": 201,
     "response": {
       "parent": {
-        "id": "fb457e30-a7c2-47f0-916d-7e737132b3a3",
+        "id": "fcbc3b54-04e2-4397-89f1-c9e68e08210a",
         "name": "Ibu Sari",
         "status": "menunggu",
         "children": [
           {
-            "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+            "id": "df775ba9-266c-4bef-97a0-759685d1f690",
             "nickname": "Raka"
           }
         ]
       },
-      "expiresAt": "2026-11-21T14:31:11.566Z",
-      "inviteToken": "KDyDXkCuh4wlI9W7HuE9S-zmP_N6MOEv",
-      "inviteUrl": "satu://undangan/KDyDXkCuh4wlI9W7HuE9S-zmP_N6MOEv",
-      "whatsappText": "Halo Ibu Sari, silakan aktifkan akun SATU untuk mendampingi Raka berlatih bicara di rumah: satu://undangan/KDyDXkCuh4wlI9W7HuE9S-zmP_N6MOEv",
-      "whatsappUrl": "https://wa.me/6281234567890?text=Halo%20Ibu%20Sari%2C%20silakan%20aktifkan%20akun%20SATU%20untuk%20mendampingi%20Raka%20berlatih%20bicara%20di%20rumah%3A%20satu%3A%2F%2Fundangan%2FKDyDXkCuh4wlI9W7HuE9S-zmP_N6MOEv"
+      "expiresAt": "2026-12-06T09:30:13.935Z",
+      "inviteToken": "ajlKli3u3JCe4OQH5VODy6EWeanZimcr",
+      "inviteUrl": "satu://undangan/ajlKli3u3JCe4OQH5VODy6EWeanZimcr",
+      "whatsappText": "Halo Ibu Sari, silakan aktifkan akun RupaKata untuk mendampingi Raka berlatih bicara di rumah: satu://undangan/ajlKli3u3JCe4OQH5VODy6EWeanZimcr",
+      "whatsappUrl": "https://wa.me/6281234567890?text=Halo%20Ibu%20Sari%2C%20silakan%20aktifkan%20akun%20RupaKata%20untuk%20mendampingi%20Raka%20berlatih%20bicara%20di%20rumah%3A%20satu%3A%2F%2Fundangan%2FajlKli3u3JCe4OQH5VODy6EWeanZimcr"
     }
   },
   "post /parents/:id/invites": {
     "status": 201,
     "response": {
-      "expiresAt": "2026-11-21T14:31:11.605Z",
-      "inviteToken": "d_nMRTfrzD-ho-uveH5lcf9jK3I4ZRKZ",
-      "inviteUrl": "satu://undangan/d_nMRTfrzD-ho-uveH5lcf9jK3I4ZRKZ",
-      "whatsappText": "Halo Ayah Sinta, silakan aktifkan akun SATU untuk mendampingi Sinta berlatih bicara di rumah: satu://undangan/d_nMRTfrzD-ho-uveH5lcf9jK3I4ZRKZ",
-      "whatsappUrl": "https://wa.me/?text=Halo%20Ayah%20Sinta%2C%20silakan%20aktifkan%20akun%20SATU%20untuk%20mendampingi%20Sinta%20berlatih%20bicara%20di%20rumah%3A%20satu%3A%2F%2Fundangan%2Fd_nMRTfrzD-ho-uveH5lcf9jK3I4ZRKZ"
+      "expiresAt": "2026-12-06T09:30:13.966Z",
+      "inviteToken": "mJIyKtvc9G-ZICodLorqP9ZBDaxT1_4E",
+      "inviteUrl": "satu://undangan/mJIyKtvc9G-ZICodLorqP9ZBDaxT1_4E",
+      "whatsappText": "Halo Ayah Sinta, silakan aktifkan akun RupaKata untuk mendampingi Sinta berlatih bicara di rumah: satu://undangan/mJIyKtvc9G-ZICodLorqP9ZBDaxT1_4E",
+      "whatsappUrl": "https://wa.me/?text=Halo%20Ayah%20Sinta%2C%20silakan%20aktifkan%20akun%20RupaKata%20untuk%20mendampingi%20Sinta%20berlatih%20bicara%20di%20rumah%3A%20satu%3A%2F%2Fundangan%2FmJIyKtvc9G-ZICodLorqP9ZBDaxT1_4E"
     }
   },
   "get /invites/:token": {
@@ -1941,7 +1953,7 @@
       "token": "eyJhbGciOiJIUzI1NiIs...",
       "role": "parent",
       "parent": {
-        "id": "fb457e30-a7c2-47f0-916d-7e737132b3a3",
+        "id": "fcbc3b54-04e2-4397-89f1-c9e68e08210a",
         "name": "Ibu Sari",
         "email": "ibu.sari@gmail.com"
       }
@@ -1957,7 +1969,7 @@
       "token": "eyJhbGciOiJIUzI1NiIs...",
       "role": "parent",
       "parent": {
-        "id": "fb457e30-a7c2-47f0-916d-7e737132b3a3",
+        "id": "fcbc3b54-04e2-4397-89f1-c9e68e08210a",
         "name": "Ibu Sari",
         "email": "ibu.sari@gmail.com"
       }
@@ -1967,53 +1979,53 @@
     "status": 200,
     "response": [
       {
-        "id": "be6e4d95-215e-4731-9c70-2ba06b409b04",
+        "id": "3c1e46b5-ca74-4261-8264-3d1e8f8fda1b",
         "name": "Ayah Sinta",
         "email": null,
         "status": "menunggu",
         "activatedAt": null,
         "children": [
           {
-            "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+            "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
             "nickname": "Sinta"
           }
         ]
       },
       {
-        "id": "fb457e30-a7c2-47f0-916d-7e737132b3a3",
+        "id": "fcbc3b54-04e2-4397-89f1-c9e68e08210a",
         "name": "Ibu Sari",
         "email": "ibu.sari@gmail.com",
         "status": "aktif",
-        "activatedAt": "2026-11-14T14:31:11.633Z",
+        "activatedAt": "2026-11-29T09:30:13.985Z",
         "children": [
           {
-            "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+            "id": "df775ba9-266c-4bef-97a0-759685d1f690",
             "nickname": "Raka"
           }
         ]
       },
       {
-        "id": "c85fab10-c724-46e7-b2bb-2bc97a7c317b",
+        "id": "9c6bed76-5130-4f19-9f82-d409e35d98e4",
         "name": "Orang tua Raka",
         "email": null,
         "status": "menunggu",
         "activatedAt": null,
         "children": [
           {
-            "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+            "id": "df775ba9-266c-4bef-97a0-759685d1f690",
             "nickname": "Raka"
           }
         ]
       },
       {
-        "id": "17451629-61ef-4f3e-a90d-c31bbec8b197",
+        "id": "3aa37442-7a95-418c-ba6c-2bc8e9a6f1bc",
         "name": "Orang tua Sinta",
         "email": null,
         "status": "menunggu",
         "activatedAt": null,
         "children": [
           {
-            "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+            "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
             "nickname": "Sinta"
           }
         ]
@@ -2024,7 +2036,7 @@
     "status": 200,
     "response": {
       "classroom": {
-        "id": "a21e5dc3-515b-4f56-9750-d379c00064e8",
+        "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
         "name": "Kelas 1"
       },
       "totals": {
@@ -2036,7 +2048,7 @@
       },
       "students": [
         {
-          "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+          "id": "df775ba9-266c-4bef-97a0-759685d1f690",
           "nickname": "Raka",
           "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
           "isLocked": false,
@@ -2045,11 +2057,11 @@
           "streak": 0,
           "levelsDone": 1,
           "avgStars": 3,
-          "lastPracticeAt": "2026-11-14T14:31:11.493Z",
+          "lastPracticeAt": "2026-11-29T09:30:13.880Z",
           "openHomework": 0
         },
         {
-          "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+          "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
           "nickname": "Sinta",
           "photoUrl": null,
           "isLocked": false,
@@ -2064,15 +2076,539 @@
       ]
     }
   },
+  "get /dashboard/class/analytics": {
+    "status": 200,
+    "response": {
+      "classroom": {
+        "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
+        "name": "Kelas 1"
+      },
+      "days": 7,
+      "summary": {
+        "students": 2,
+        "activeToday": 1,
+        "attempts": 3,
+        "minutes": 0,
+        "accuracy": 64,
+        "needAttention": 1
+      },
+      "daily": [
+        {
+          "date": "2026-11-23",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Sen 23/11"
+        },
+        {
+          "date": "2026-11-24",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Sel 24/11"
+        },
+        {
+          "date": "2026-11-25",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Rab 25/11"
+        },
+        {
+          "date": "2026-11-26",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Kam 26/11"
+        },
+        {
+          "date": "2026-11-27",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Jum 27/11"
+        },
+        {
+          "date": "2026-11-28",
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "active": 0,
+          "label": "Sab 28/11"
+        },
+        {
+          "date": "2026-11-29",
+          "attempts": 3,
+          "correct": 2,
+          "accuracy": 64,
+          "active": 1,
+          "label": "Min 29/11"
+        }
+      ],
+      "students": [
+        {
+          "id": "df775ba9-266c-4bef-97a0-759685d1f690",
+          "nickname": "Raka",
+          "isLocked": false,
+          "attempts": 3,
+          "correct": 2,
+          "accuracy": 64,
+          "minutes": 0,
+          "practiceDays": 1,
+          "lastAt": "2026-11-29T09:30:13.880Z",
+          "itemsDone": 2,
+          "progresPeta": 10,
+          "bunyi": {
+            "a": 100,
+            "i": 33,
+            "u": 0,
+            "e": 0,
+            "o": 0,
+            "M": 0,
+            "F": 0,
+            "H": 0,
+            "S": 0,
+            "T": 0
+          },
+          "levelSekarang": {
+            "levelId": "level-1",
+            "title": "Vokal a, i, u",
+            "hari": 0,
+            "jam": 0,
+            "status": "tuntas"
+          },
+          "levels": [
+            {
+              "levelId": "level-1",
+              "title": "Vokal a, i, u",
+              "orderNo": 1,
+              "status": "tuntas",
+              "hari": 0,
+              "jam": 0,
+              "attempts": 3,
+              "minutes": 0
+            }
+          ],
+          "statusBunyi": {
+            "a": "sudah_bisa",
+            "i": "sedang_dilatih",
+            "u": "belum_dilatih",
+            "e": "belum_dilatih",
+            "o": "belum_dilatih",
+            "M": "belum_dilatih",
+            "F": "belum_dilatih",
+            "H": "belum_dilatih",
+            "S": "belum_dilatih",
+            "T": "belum_dilatih"
+          },
+          "tebak": {
+            "jawab": 1,
+            "benar": 0,
+            "akurasi": 0
+          },
+          "petaItem": {
+            "t1-i": {
+              "stars": 1,
+              "attempts": 1
+            },
+            "t1-a": {
+              "stars": 3,
+              "attempts": 2
+            },
+            "t4-yaya": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-fa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-e": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-y": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ha": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-u": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ma": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-o": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-wawa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-w": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-mama": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-fafa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-H": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-haha": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-M": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-wa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-F": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ya": {
+              "stars": 0,
+              "attempts": 0
+            }
+          },
+          "perhatian": []
+        },
+        {
+          "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
+          "nickname": "Sinta",
+          "isLocked": false,
+          "attempts": 0,
+          "correct": 0,
+          "accuracy": 0,
+          "minutes": 0,
+          "practiceDays": 0,
+          "lastAt": null,
+          "itemsDone": 0,
+          "progresPeta": 0,
+          "bunyi": {
+            "a": 0,
+            "i": 0,
+            "u": 0,
+            "e": 0,
+            "o": 0,
+            "M": 0,
+            "F": 0,
+            "H": 0,
+            "S": 0,
+            "T": 0
+          },
+          "levelSekarang": null,
+          "levels": [],
+          "statusBunyi": {
+            "a": "belum_dilatih",
+            "i": "belum_dilatih",
+            "u": "belum_dilatih",
+            "e": "belum_dilatih",
+            "o": "belum_dilatih",
+            "M": "belum_dilatih",
+            "F": "belum_dilatih",
+            "H": "belum_dilatih",
+            "S": "belum_dilatih",
+            "T": "belum_dilatih"
+          },
+          "tebak": {
+            "jawab": 0,
+            "benar": 0,
+            "akurasi": 0
+          },
+          "petaItem": {
+            "t4-mama": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-fafa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-H": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-haha": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-M": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-wa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-F": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ya": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-yaya": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-fa": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-e": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-i": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-y": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-a": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ha": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-u": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t3-ma": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-o": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t1-w": {
+              "stars": 0,
+              "attempts": 0
+            },
+            "t4-wawa": {
+              "stars": 0,
+              "attempts": 0
+            }
+          },
+          "perhatian": [
+            "Belum pernah latihan"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "levelId": "level-1",
+          "title": "Vokal a, i, u",
+          "tuntas": 1,
+          "berjalan": 0,
+          "rataJamTuntas": 0,
+          "rataHariTuntas": 0
+        }
+      ],
+      "peta": [
+        {
+          "nama": "Huruf Vokal",
+          "items": [
+            {
+              "id": "t1-a",
+              "text": "a"
+            },
+            {
+              "id": "t1-i",
+              "text": "i"
+            },
+            {
+              "id": "t1-u",
+              "text": "u"
+            },
+            {
+              "id": "t1-e",
+              "text": "e"
+            },
+            {
+              "id": "t1-o",
+              "text": "o"
+            }
+          ]
+        },
+        {
+          "nama": "Huruf Konsonan",
+          "items": [
+            {
+              "id": "t1-F",
+              "text": "f"
+            },
+            {
+              "id": "t1-H",
+              "text": "h"
+            },
+            {
+              "id": "t1-M",
+              "text": "m"
+            },
+            {
+              "id": "t1-w",
+              "text": "w"
+            },
+            {
+              "id": "t1-y",
+              "text": "y"
+            }
+          ]
+        },
+        {
+          "nama": "Suku Kata",
+          "items": [
+            {
+              "id": "t3-fa",
+              "text": "fa"
+            },
+            {
+              "id": "t3-ha",
+              "text": "ha"
+            },
+            {
+              "id": "t3-ma",
+              "text": "ma"
+            },
+            {
+              "id": "t3-wa",
+              "text": "wa"
+            },
+            {
+              "id": "t3-ya",
+              "text": "ya"
+            }
+          ]
+        },
+        {
+          "nama": "Kata 2 Suku Kata",
+          "items": [
+            {
+              "id": "t4-fafa",
+              "text": "fafa"
+            },
+            {
+              "id": "t4-haha",
+              "text": "haha"
+            },
+            {
+              "id": "t4-mama",
+              "text": "mama"
+            },
+            {
+              "id": "t4-wawa",
+              "text": "wawa"
+            },
+            {
+              "id": "t4-yaya",
+              "text": "yaya"
+            }
+          ]
+        }
+      ],
+      "tertukar": [
+        {
+          "item": "f",
+          "chosen": "w",
+          "jumlah": 1
+        }
+      ],
+      "sounds": [
+        {
+          "bunyi": "a",
+          "rata": 50
+        },
+        {
+          "bunyi": "i",
+          "rata": 17
+        },
+        {
+          "bunyi": "u",
+          "rata": 0
+        },
+        {
+          "bunyi": "e",
+          "rata": 0
+        },
+        {
+          "bunyi": "o",
+          "rata": 0
+        },
+        {
+          "bunyi": "M",
+          "rata": 0
+        },
+        {
+          "bunyi": "F",
+          "rata": 0
+        },
+        {
+          "bunyi": "H",
+          "rata": 0
+        },
+        {
+          "bunyi": "S",
+          "rata": 0
+        },
+        {
+          "bunyi": "T",
+          "rata": 0
+        }
+      ]
+    }
+  },
+  "get /dashboard/class/report-link": {
+    "status": 200,
+    "response": {
+      "url": "http://127.0.0.1:58462/api/dashboard/class/report.pdf?key=eyJhbGciOiJIUzI1NiIs...",
+      "expiresInSeconds": 300
+    }
+  },
+  "get /dashboard/class/report.pdf": {
+    "status": 200,
+    "response": "(berkas PDF, content-type application/pdf)"
+  },
   "get /dashboard/students/:id": {
     "status": 200,
     "response": {
       "student": {
-        "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
         "isLocked": false,
-        "maxLevel": 3
+        "maxLevel": 3,
+        "parentWhatsapp": "6281234567890"
       },
       "totalPoints": 10,
       "status": {
@@ -2103,6 +2639,11 @@
         "Bunyi a"
       ],
       "source": "ai",
+      "tanggalLahir": null,
+      "mulaiAlatDengar": null,
+      "usiaMendengar": null,
+      "bunyiTertinggal": [],
+      "kualitasData": null,
       "practiceDays7": 1,
       "streak": {
         "current": 0,
@@ -2112,37 +2653,37 @@
         "todayCount": 2,
         "last7Days": [
           {
-            "day": "2026-11-08",
+            "day": "2026-11-23",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-09",
+            "day": "2026-11-24",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-10",
+            "day": "2026-11-25",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-11",
+            "day": "2026-11-26",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-12",
+            "day": "2026-11-27",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-13",
+            "day": "2026-11-28",
             "count": 0,
             "active": false
           },
           {
-            "day": "2026-11-14",
+            "day": "2026-11-29",
             "count": 2,
             "active": false
           }
@@ -3570,7 +4111,7 @@
       ],
       "recentAttempts": [
         {
-          "id": "3980f97c-5a27-4df8-973e-28c5dfa30fbf",
+          "id": "f2bed6f4-259a-45b8-b439-9046ccf38a02",
           "levelId": "level-1",
           "levelTitle": "Vokal a, i, u",
           "item": "t1-a",
@@ -3579,10 +4120,10 @@
           "score": 92,
           "stars": 3,
           "source": "school",
-          "createdAt": "2026-11-14T14:31:11.493Z"
+          "createdAt": "2026-11-29T09:30:13.880Z"
         },
         {
-          "id": "29870f8a-fb1d-4501-b7dc-640e35f365b7",
+          "id": "549ba1f3-a5d9-450d-9ecf-3bf74d0c18a6",
           "levelId": "level-1",
           "levelTitle": "Vokal a, i, u",
           "item": "t1-i",
@@ -3591,10 +4132,10 @@
           "score": 60,
           "stars": 1,
           "source": "school",
-          "createdAt": "2026-11-14T14:31:11.460Z"
+          "createdAt": "2026-11-29T09:30:13.838Z"
         },
         {
-          "id": "0c057e73-9ab4-442e-a52b-ba5ff64da194",
+          "id": "bd5e5de8-3422-4127-8913-268a30c3d989",
           "levelId": "level-1",
           "levelTitle": "Vokal a, i, u",
           "item": "t1-a",
@@ -3603,7 +4144,7 @@
           "score": 40,
           "stars": 0,
           "source": "school",
-          "createdAt": "2026-11-14T14:31:11.391Z"
+          "createdAt": "2026-11-29T09:30:13.795Z"
         }
       ],
       "homework": []
@@ -3614,13 +4155,13 @@
     "response": {
       "days": 7,
       "labels": [
-        "Min 8/11",
-        "Sen 9/11",
-        "Sel 10/11",
-        "Rab 11/11",
-        "Kam 12/11",
-        "Jum 13/11",
-        "Sab 14/11"
+        "Sen 23/11",
+        "Sel 24/11",
+        "Rab 25/11",
+        "Kam 26/11",
+        "Jum 27/11",
+        "Sab 28/11",
+        "Min 29/11"
       ],
       "series": {
         "attempts": [
@@ -3662,7 +4203,7 @@
       },
       "daily": [
         {
-          "date": "2026-11-08",
+          "date": "2026-11-23",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3670,10 +4211,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Min 8/11"
+          "label": "Sen 23/11"
         },
         {
-          "date": "2026-11-09",
+          "date": "2026-11-24",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3681,10 +4222,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Sen 9/11"
+          "label": "Sel 24/11"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-11-25",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3692,10 +4233,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Sel 10/11"
+          "label": "Rab 25/11"
         },
         {
-          "date": "2026-11-11",
+          "date": "2026-11-26",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3703,10 +4244,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Rab 11/11"
+          "label": "Kam 26/11"
         },
         {
-          "date": "2026-11-12",
+          "date": "2026-11-27",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3714,10 +4255,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Kam 12/11"
+          "label": "Jum 27/11"
         },
         {
-          "date": "2026-11-13",
+          "date": "2026-11-28",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -3725,10 +4266,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Jum 13/11"
+          "label": "Sab 28/11"
         },
         {
-          "date": "2026-11-14",
+          "date": "2026-11-29",
           "attempts": 3,
           "correct": 2,
           "stars": 4,
@@ -3736,7 +4277,7 @@
           "school": 3,
           "home": 0,
           "points": 40,
-          "label": "Sab 14/11"
+          "label": "Min 29/11"
         }
       ],
       "summary": {
@@ -3752,7 +4293,7 @@
     "status": 200,
     "response": {
       "classroom": {
-        "id": "a21e5dc3-515b-4f56-9750-d379c00064e8",
+        "id": "8d0e23ed-4634-4259-b37b-0ddc6cf0b788",
         "name": "Kelas 1"
       },
       "sounds": [
@@ -3769,7 +4310,7 @@
       ],
       "students": [
         {
-          "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+          "id": "df775ba9-266c-4bef-97a0-759685d1f690",
           "nickname": "Raka",
           "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
           "status": {
@@ -3802,7 +4343,7 @@
           "source": "ai"
         },
         {
-          "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+          "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
           "nickname": "Sinta",
           "photoUrl": null,
           "status": {
@@ -3858,7 +4399,7 @@
     "response": [
       {
         "student": {
-          "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+          "id": "df775ba9-266c-4bef-97a0-759685d1f690",
           "nickname": "Raka",
           "photoUrl": "https://contoh.id/foto/raka-baru.jpg"
         },
@@ -3887,7 +4428,7 @@
       },
       {
         "student": {
-          "id": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+          "id": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
           "nickname": "Sinta",
           "photoUrl": null
         },
@@ -4366,7 +4907,7 @@
     "request": {
       "assignments": [
         {
-          "studentId": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+          "studentId": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
           "items": [
             {
               "levelId": "level-1",
@@ -4384,18 +4925,18 @@
     "status": 201,
     "response": [
       {
-        "id": "0a807a28-b86e-43ae-9184-e95d30e39866",
-        "studentId": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+        "id": "268979eb-91ec-4a15-9e9b-5e964808761a",
+        "studentId": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
         "nickname": "Sinta",
-        "dueDate": "2026-11-14",
+        "dueDate": "2026-11-29",
         "note": "Usulan AI disetujui",
         "status": "assigned",
-        "createdAt": "2026-11-14T14:31:11.931Z",
+        "createdAt": "2026-11-29T09:30:14.251Z",
         "completedAt": null,
         "items": [
           {
-            "id": "654bd091-b8a5-4444-b5a7-ec12f13ae009",
-            "homeworkId": "0a807a28-b86e-43ae-9184-e95d30e39866",
+            "id": "5e5f9d77-7e37-4222-bb52-33f62a866755",
+            "homeworkId": "268979eb-91ec-4a15-9e9b-5e964808761a",
             "position": 1,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -4408,8 +4949,8 @@
             "tutorialUrl": "/tutorial/t1-i.mp4"
           },
           {
-            "id": "2b231537-f538-4495-b493-cc713a1780c5",
-            "homeworkId": "0a807a28-b86e-43ae-9184-e95d30e39866",
+            "id": "96779bd8-6a7b-438a-bff4-69496bd6bc8e",
+            "homeworkId": "268979eb-91ec-4a15-9e9b-5e964808761a",
             "position": 2,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -4427,8 +4968,8 @@
   },
   "post /homework": {
     "request": {
-      "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
-      "dueDate": "2026-11-14",
+      "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
+      "dueDate": "2026-11-29",
       "note": "Latihan 10 menit sebelum tidur",
       "items": [
         {
@@ -4443,18 +4984,18 @@
     },
     "status": 201,
     "response": {
-      "id": "bb3c3ef5-d663-48e9-a492-4445864d514b",
-      "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+      "id": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
+      "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
       "nickname": "Raka",
-      "dueDate": "2026-11-14",
+      "dueDate": "2026-11-29",
       "note": "Latihan 10 menit sebelum tidur",
       "status": "assigned",
-      "createdAt": "2026-11-14T14:31:11.960Z",
+      "createdAt": "2026-11-29T09:30:14.264Z",
       "completedAt": null,
       "items": [
         {
-          "id": "c510a9c9-1761-48ed-9c22-b2046c5a01d6",
-          "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+          "id": "115476a3-78a8-44a9-b42f-5caf24062498",
+          "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
           "position": 1,
           "levelId": "level-1",
           "levelTitle": "Vokal a, i, u",
@@ -4467,8 +5008,8 @@
           "tutorialUrl": "/tutorial/t1-i.mp4"
         },
         {
-          "id": "f2db142b-2b31-4298-a8f8-2f8317cbef7b",
-          "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+          "id": "3e466518-051e-4d76-b53e-48c6b783bbcd",
+          "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
           "position": 2,
           "levelId": "level-1",
           "levelTitle": "Vokal a, i, u",
@@ -4487,7 +5028,7 @@
     "status": 200,
     "response": [
       {
-        "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "photoUrl": "https://contoh.id/foto/raka-baru.jpg",
         "totalPoints": 10,
@@ -4499,18 +5040,18 @@
     "status": 200,
     "response": [
       {
-        "id": "bb3c3ef5-d663-48e9-a492-4445864d514b",
-        "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
+        "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
-        "dueDate": "2026-11-14",
+        "dueDate": "2026-11-29",
         "note": "Latihan 10 menit sebelum tidur",
         "status": "assigned",
-        "createdAt": "2026-11-14T14:31:11.960Z",
+        "createdAt": "2026-11-29T09:30:14.264Z",
         "completedAt": null,
         "items": [
           {
-            "id": "c510a9c9-1761-48ed-9c22-b2046c5a01d6",
-            "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+            "id": "115476a3-78a8-44a9-b42f-5caf24062498",
+            "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
             "position": 1,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -4523,8 +5064,8 @@
             "tutorialUrl": "/tutorial/t1-i.mp4"
           },
           {
-            "id": "f2db142b-2b31-4298-a8f8-2f8317cbef7b",
-            "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+            "id": "3e466518-051e-4d76-b53e-48c6b783bbcd",
+            "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
             "position": 2,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -4546,7 +5087,7 @@
       "token": "eyJhbGciOiJIUzI1NiIs...",
       "role": "student",
       "student": {
-        "id": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "photoUrl": "https://contoh.id/foto/raka-baru.jpg"
       }
@@ -4557,42 +5098,42 @@
     "response": {
       "current": 1,
       "longest": 1,
-      "lastActiveDay": "2026-11-14",
+      "lastActiveDay": "2026-11-29",
       "dailyTarget": 3,
       "todayCount": 4,
       "last7Days": [
         {
-          "day": "2026-11-08",
+          "day": "2026-11-23",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-09",
+          "day": "2026-11-24",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-10",
+          "day": "2026-11-25",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-11",
+          "day": "2026-11-26",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-12",
+          "day": "2026-11-27",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-13",
+          "day": "2026-11-28",
           "count": 0,
           "active": false
         },
         {
-          "day": "2026-11-14",
+          "day": "2026-11-29",
           "count": 4,
           "active": true
         }
@@ -6027,13 +6568,13 @@
     "response": {
       "days": 7,
       "labels": [
-        "Min 8/11",
-        "Sen 9/11",
-        "Sel 10/11",
-        "Rab 11/11",
-        "Kam 12/11",
-        "Jum 13/11",
-        "Sab 14/11"
+        "Sen 23/11",
+        "Sel 24/11",
+        "Rab 25/11",
+        "Kam 26/11",
+        "Jum 27/11",
+        "Sab 28/11",
+        "Min 29/11"
       ],
       "series": {
         "attempts": [
@@ -6075,7 +6616,7 @@
       },
       "daily": [
         {
-          "date": "2026-11-08",
+          "date": "2026-11-23",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6083,10 +6624,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Min 8/11"
+          "label": "Sen 23/11"
         },
         {
-          "date": "2026-11-09",
+          "date": "2026-11-24",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6094,10 +6635,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Sen 9/11"
+          "label": "Sel 24/11"
         },
         {
-          "date": "2026-11-10",
+          "date": "2026-11-25",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6105,10 +6646,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Sel 10/11"
+          "label": "Rab 25/11"
         },
         {
-          "date": "2026-11-11",
+          "date": "2026-11-26",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6116,10 +6657,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Rab 11/11"
+          "label": "Kam 26/11"
         },
         {
-          "date": "2026-11-12",
+          "date": "2026-11-27",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6127,10 +6668,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Kam 12/11"
+          "label": "Jum 27/11"
         },
         {
-          "date": "2026-11-13",
+          "date": "2026-11-28",
           "attempts": 0,
           "correct": 0,
           "stars": 0,
@@ -6138,10 +6679,10 @@
           "school": 0,
           "home": 0,
           "points": 0,
-          "label": "Jum 13/11"
+          "label": "Sab 28/11"
         },
         {
-          "date": "2026-11-14",
+          "date": "2026-11-29",
           "attempts": 5,
           "correct": 4,
           "stars": 8,
@@ -6149,7 +6690,7 @@
           "school": 3,
           "home": 2,
           "points": 80,
-          "label": "Sab 14/11"
+          "label": "Min 29/11"
         }
       ],
       "summary": {
@@ -6189,39 +6730,39 @@
     "status": 200,
     "response": [
       {
-        "id": "bb3c3ef5-d663-48e9-a492-4445864d514b",
-        "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
+        "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
-        "dueDate": "2026-11-14",
+        "dueDate": "2026-11-29",
         "note": "Latihan 10 menit sebelum tidur",
         "status": "done",
-        "createdAt": "2026-11-14T14:31:11.960Z",
-        "completedAt": "2026-11-14T14:31:12.069Z",
+        "createdAt": "2026-11-29T09:30:14.264Z",
+        "completedAt": "2026-11-29T09:30:14.344Z",
         "items": [
           {
-            "id": "c510a9c9-1761-48ed-9c22-b2046c5a01d6",
-            "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+            "id": "115476a3-78a8-44a9-b42f-5caf24062498",
+            "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
             "position": 1,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
             "item": "t1-i",
             "itemText": "i",
             "requiredStars": 1,
-            "completedAt": "2026-11-14T14:31:12.032Z",
+            "completedAt": "2026-11-29T09:30:14.320Z",
             "attempts": 1,
             "bestStars": 2,
             "tutorialUrl": "/tutorial/t1-i.mp4"
           },
           {
-            "id": "f2db142b-2b31-4298-a8f8-2f8317cbef7b",
-            "homeworkId": "bb3c3ef5-d663-48e9-a492-4445864d514b",
+            "id": "3e466518-051e-4d76-b53e-48c6b783bbcd",
+            "homeworkId": "dd6e4d5b-1292-4136-888e-f67ee8a345b4",
             "position": 2,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
             "item": "t1-u",
             "itemText": "u",
             "requiredStars": 1,
-            "completedAt": "2026-11-14T14:31:12.069Z",
+            "completedAt": "2026-11-29T09:30:14.344Z",
             "attempts": 1,
             "bestStars": 2,
             "tutorialUrl": "/tutorial/t1-u.mp4"
@@ -6229,18 +6770,18 @@
         ]
       },
       {
-        "id": "0a807a28-b86e-43ae-9184-e95d30e39866",
-        "studentId": "cb14a94b-ccb0-413b-8687-3777ec902ce8",
+        "id": "268979eb-91ec-4a15-9e9b-5e964808761a",
+        "studentId": "40e9557d-caf2-48cc-9e1c-f01aa4a46213",
         "nickname": "Sinta",
-        "dueDate": "2026-11-14",
+        "dueDate": "2026-11-29",
         "note": "Usulan AI disetujui",
         "status": "assigned",
-        "createdAt": "2026-11-14T14:31:11.931Z",
+        "createdAt": "2026-11-29T09:30:14.251Z",
         "completedAt": null,
         "items": [
           {
-            "id": "654bd091-b8a5-4444-b5a7-ec12f13ae009",
-            "homeworkId": "0a807a28-b86e-43ae-9184-e95d30e39866",
+            "id": "5e5f9d77-7e37-4222-bb52-33f62a866755",
+            "homeworkId": "268979eb-91ec-4a15-9e9b-5e964808761a",
             "position": 1,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -6253,8 +6794,8 @@
             "tutorialUrl": "/tutorial/t1-i.mp4"
           },
           {
-            "id": "2b231537-f538-4495-b493-cc713a1780c5",
-            "homeworkId": "0a807a28-b86e-43ae-9184-e95d30e39866",
+            "id": "96779bd8-6a7b-438a-bff4-69496bd6bc8e",
+            "homeworkId": "268979eb-91ec-4a15-9e9b-5e964808761a",
             "position": 2,
             "levelId": "level-1",
             "levelTitle": "Vokal a, i, u",
@@ -6274,7 +6815,7 @@
     "status": 200,
     "response": [
       {
-        "id": "4fc4471d-7cf6-493b-895c-c4529945e06a",
+        "id": "f5f7a221-c855-4f11-a17d-ceecdc9470c1",
         "name": "Stiker bintang",
         "imageUrl": null,
         "costPoints": 30,
@@ -6282,7 +6823,7 @@
         "active": true
       },
       {
-        "id": "3c93d13c-1daf-405a-b642-9974eb0d55bf",
+        "id": "4fdba4b1-ead9-40fa-b449-eb9910ada338",
         "name": "Pensil warna",
         "imageUrl": null,
         "costPoints": 100,
@@ -6290,7 +6831,7 @@
         "active": true
       },
       {
-        "id": "3d479ae4-9058-49fc-b690-cb94ef95dd48",
+        "id": "d5370e62-e3be-4559-af97-bf1fd1b450e5",
         "name": "Buku gambar",
         "imageUrl": null,
         "costPoints": 200,
@@ -6307,7 +6848,7 @@
     },
     "status": 201,
     "response": {
-      "id": "ec631fce-0d96-4f62-a7ba-f984b28c08b5",
+      "id": "5fd0bdd4-7472-4dcc-a3db-bf03984de8f4",
       "name": "Krayon",
       "imageUrl": null,
       "costPoints": 50,
@@ -6319,13 +6860,13 @@
     "status": 200,
     "response": [
       {
-        "id": "1b4b102e-1983-44aa-861d-52b6b465850d",
-        "studentId": "cdd632a6-12a5-4ba0-9c36-d0ff99d9c10a",
+        "id": "9c94426b-8263-4f73-88da-dbd2645dbdfd",
+        "studentId": "df775ba9-266c-4bef-97a0-759685d1f690",
         "nickname": "Raka",
         "rewardName": "Stiker bintang",
         "pointsSpent": 30,
         "status": "requested",
-        "createdAt": "2026-11-14T14:31:11.547Z",
+        "createdAt": "2026-11-29T09:30:13.919Z",
         "givenAt": null
       }
     ]
@@ -6333,9 +6874,9 @@
   "post /teacher/redemptions/:id/give": {
     "status": 200,
     "response": {
-      "id": "1b4b102e-1983-44aa-861d-52b6b465850d",
+      "id": "9c94426b-8263-4f73-88da-dbd2645dbdfd",
       "status": "given",
-      "givenAt": "2026-11-14T14:31:12.219Z"
+      "givenAt": "2026-11-29T09:30:14.472Z"
     }
   }
 }

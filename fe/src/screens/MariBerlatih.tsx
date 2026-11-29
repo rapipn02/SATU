@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, urlServer, type AttemptResult, type LevelItem } from '../api'
 import { gambarCermin, rasioDariTitik, RASIO_MULUT_BAWAAN } from '../cermin'
-import { AMBANG_BAWAAN, bacaModel, layakDipakai, TEKS_PETUNJUK, type Bunyi, type Fitur, type Keadaan, type Mata, type Petunjuk } from '../mata'
+import { AMBANG_BAWAAN, bacaModel, layakDipakai, TEKS_PETUNJUK, type Bunyi, type Fitur, type Keadaan, type Kesiapan, type Mata, type Petunjuk } from '../mata'
 import { getMata } from '../mata-session'
+import { kodeLampu, kondisiKirim, LampuKesiapan } from '../LampuKesiapan'
 
 type Pesan = { teks: string; jenis: 'info' | 'baik' | 'ulang' } | null
 
@@ -72,6 +73,7 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
   const batal = useRef<() => void>(() => {})
   const targetRef = useRef<Bunyi | null>(null)
   const keadaanRef = useRef<Keadaan | null>(null)
+  const kesiapanRef = useRef<Kesiapan | null>(null)
   const [siap, setSiap] = useState(false)
   const [mic, setMic] = useState(true)
   const [sibuk, setSibuk] = useState(false)
@@ -80,6 +82,7 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
   const [kemiripan, setKemiripan] = useState(0)
   const [fitur, setFitur] = useState<Fitur | null>(null)
   const [suara, setSuara] = useState(0) // kenyaringan / ambang, 1 = cukup keras
+  const [lampu, setLampu] = useState('')
   const [pesan, setPesan] = useState<Pesan>(null)
   const [berhasil, setBerhasil] = useState<{ bintang: number; akurasi: number; poin: number } | null>(null)
 
@@ -103,6 +106,8 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
           }
           if (DEBUG) setFitur(f.fitur)
           setSuara(f.ambangSuara > 0 ? Math.min(2, f.rms / f.ambangSuara) : 0)
+          setLampu(kodeLampu(f.kesiapan))
+          kesiapanRef.current = f.kesiapan
         })
         const tersimpan = await api<{ model: unknown }>('/me/calibration', { token }).catch(() => ({ model: null }))
         const model = bacaModel(tersimpan.model)
@@ -164,7 +169,7 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
       setKemiripan(hasil.kemiripan)
       const res = await api<AttemptResult>('/attempts', {
         token,
-        body: { itemId: item.id, berhasil: hasil.berhasil, langkah_tercapai: hasil.langkah_tercapai, durasi_ms: hasil.durasi_ms, kemiripan: hasil.kemiripan },
+        body: { itemId: item.id, berhasil: hasil.berhasil, langkah_tercapai: hasil.langkah_tercapai, durasi_ms: hasil.durasi_ms, kemiripan: hasil.kemiripan, kondisi: kondisiKirim(kesiapanRef.current) },
       })
       if (res.correct) {
         // Benar = sampai ke bentuk target DAN akurasi rata-rata minimal 50% (dihitung server).
@@ -218,6 +223,7 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
               <video ref={video} playsInline muted />
               <canvas ref={kanvas} className="lapisan-bibir" />
               {item && <span className="target-kata">{item.text}</span>}
+              <LampuKesiapan kode={lampu} />
 
               {keadaan && (
                 <div className="status-latih">

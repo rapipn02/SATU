@@ -29,6 +29,10 @@ export function createPgDb(url: string, poolMax = 10): Db {
     connectionString: url,
     ssl: local ? undefined : { rejectUnauthorized: false }, // Supabase pooler uses its own CA
     max: poolMax,
+    // Membuka koneksi baru ke pooler Supabase (Tokyo) makan ±0,9 detik. Bawaan pg menutup koneksi
+    // yang menganggur 10 detik, jadi tiap klik setelah jeda sebentar terasa lambat. Simpan 10 menit.
+    idleTimeoutMillis: 600_000,
+    keepAlive: true,
   });
   return {
     query: <T>(text: string, params?: unknown[]) =>

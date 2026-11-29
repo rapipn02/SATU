@@ -1,6 +1,7 @@
 import { FaceLandmarker, FilesetResolver } from '@mediapipe/tasks-vision';
 import { AMBANG_BAWAAN, type Ambang } from './aturan';
-import { ambilBlendshape, celahBibir, hitungFitur, KUNCI_LEBAR_MULUT, posisiWajah, rasioLebarMulut } from './fitur';
+import { kecerahan, kondisiCahaya, type KondisiCahaya } from './cahaya';
+import { ambilBlendshape, celahBibir, hitungFitur, kedekatanWajah, KUNCI_LEBAR_MULUT, posisiWajah, rasioLebarMulut } from './fitur';
 import { Kalibrasi, type HasilKalibrasi } from './kalibrasi';
 import { perbaruiModel, type ModelBibir } from './model';
 import { Percobaan, type HasilPercobaan, type Keadaan, type OpsiPercobaan } from './percobaan';
@@ -46,6 +47,19 @@ export interface FrameMata {
    * null kalau wajah tidak terlihat. Hanya untuk digambar; tidak dipakai menilai.
    */
   titik: Record<number, Titik> | null;
+  kesiapan: Kesiapan;
+}
+
+/** Kondisi latihan layak atau tidak. Saat cahaya gelap, fitur = null sehingga percobaan dijeda. */
+export interface Kesiapan {
+  cahaya: KondisiCahaya;
+  /** Tinggi wajah / tinggi gambar; lihat KEDEKATAN untuk batasnya. 0 kalau wajah tidak ada. */
+  kedekatan: number;
+  /** Ruangan bising, atau ada bunyi keras yang bukan suara orang (kipas, TV). */
+  bising: boolean;
+  /** Peluang suara manusia 0-1 dari RNNoise; null kalau VAD tidak jalan. */
+  suaraOrang: number | null;
+  posisi: PosisiWajah;
 }
 
 type Pendengar = (frame: FrameMata) => void;
@@ -70,6 +84,8 @@ export class Mata {
   private putaran = 0;
   private tProses = 0;
   private waktuVideo = -1;
+  private cahaya: KondisiCahaya = 'ok';
+  private tCahaya = -Infinity;
 
   private constructor(
     private readonly penanda: FaceLandmarker,
@@ -173,14 +189,22 @@ export class Mata {
     const kategori = hasil.faceBlendshapes[0]?.categories;
     const { ada, rms, napas } = this.suara.adaSuara(kini);
 
+    if (kini - this.tCahaya > 500) {
+      this.tCahaya = kini;
+      this.cahaya = kondisiCahaya(kecerahan(video));
+    }
+
     let posisi: PosisiWajah = 'tidak_ada';
     let fitur: Fitur | null = null;
+    let kedekatan = 0;
     this.blendTerakhir = null;
     if (titik && kategori) {
       const lebar = video.videoWidth;
       const tinggi = video.videoHeight;
       posisi = posisiWajah(titik, lebar, tinggi);
-      if (posisi === 'ok') {
+      kedekatan = kedekatanWajah(titik, lebar, tinggi);
+      // Terlalu gelap: titik bibir tidak bisa dipercaya, jadi tidak dinilai (percobaan dijeda).
+      if (posisi === 'ok' && this.cahaya !== 'gelap') {
         this.blendTerakhir = {
           ...ambilBlendshape(kategori),
           [KUNCI_LEBAR_MULUT]: rasioLebarMulut(titik, lebar, tinggi),
@@ -191,6 +215,13 @@ export class Mata {
     const frame: FrameMata = {
       t: kini, posisi, fitur, suara: ada, rms, napas, ambangSuara: this.suara.penentu.ambang,
       titik: titik ? Object.fromEntries(INDEKS_TAMPIL.map((i) => [i, { x: titik[i]!.x, y: titik[i]!.y }])) : null,
+      kesiapan: {
+        cahaya: this.cahaya,
+        kedekatan,
+        posisi,
+        suaraOrang: this.suara.vadAktif ? this.suara.peluangSuara : null,
+        bising: this.suara.penentu.ruangBising || (ada && this.suara.vadAktif && this.suara.peluangSuara < 0.2),
+      },
     };
     for (const pendengar of this.pendengar) pendengar(frame);
   };

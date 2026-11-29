@@ -3,7 +3,7 @@
 import { config } from "../config";
 import { db, TODAY_WIB } from "../db";
 import { badRequest, notFound } from "../lib/errors";
-import type { MlItem, MlNext } from "../lib/ml-client";
+import { lupakanAnak, type MlItem, type MlNext } from "../lib/ml-client";
 import { isCorrect, starsFor } from "../lib/stars";
 import { tutorialUrl } from "../lib/tutorial";
 import type { Principal } from "../lib/security";
@@ -137,6 +137,7 @@ export interface AttemptInput {
   durasi_ms?: number;
   kemiripan: number;
   homeworkItemId?: string;
+  kondisi?: { cahaya: "ok" | "gelap" | "silau"; kedekatan: number; bising: boolean };
 }
 
 export async function submitAttempt(student: Principal, input: AttemptInput) {
@@ -183,7 +184,17 @@ export async function submitAttempt(student: Principal, input: AttemptInput) {
     ],
   );
   const r = rows[0].result;
+  if (input.kondisi) {
+    // ponytail: record_attempt tidak mengembalikan id, jadi tandai percobaan terbaru anak ini.
+    // Aman selama satu anak tidak mengirim dua percobaan bersamaan; tambah parameter ke fungsi SQL kalau perlu.
+    await db().query(
+      `update attempts set conditions = $2
+        where id = (select id from attempts where student_id = $1 order by created_at desc limit 1)`,
+      [student.id, JSON.stringify(input.kondisi)],
+    );
+  }
 
+  lupakanAnak(student.id); // usulan tugas & laporan AI lama tidak berlaku lagi
   const ai = await forwardAttempt(student.id, {
     itemId: input.itemId,
     success: correct,

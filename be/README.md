@@ -1,4 +1,4 @@
-# SATU — Backend (Express + TypeScript + Supabase)
+# RupaKata — Backend (Express + TypeScript + Supabase)
 
 Satu backend untuk tiga klien: **web sekolah** (anak), **web orang tua**, dan **aplikasi guru** (mobile).
 Dokumentasi semua endpoint: **`/docs`** (Swagger, klik **Authorize** lalu tempel token).

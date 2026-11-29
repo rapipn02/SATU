@@ -1,4 +1,4 @@
-import { api, ApiError, type LevelItem } from '../api'
+import { api, ApiError, buatCache, type LevelItem } from '../api'
 
 /** Sesi orang tua disimpan di perangkat (token 30 hari). Penyimpanan bisa diblokir; aplikasi tetap jalan. */
 export interface SesiOrtu { token: string; nama: string; email: string }
@@ -72,11 +72,14 @@ export type ItemLatihan = LevelItem & { tugasItemId: string }
 
 export interface LevelPeta { id: string; unlocked: boolean; items: LevelItem[] }
 
+/** Cache GET orang tua; dikosongkan setelah latihan (OrtuApp) dan saat keluar. */
+export const cacheOrtu = buatCache()
+
 /** Panggil API sebagai orang tua; token kedaluwarsa (401) memanggil `keluar`. */
 export function apiOrtu(sesi: SesiOrtu, keluar: () => void) {
   return async <T,>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> => {
     try {
-      return await api<T>(path, { ...opts, token: sesi.token })
+      return await cacheOrtu.lewat(path, opts, () => api<T>(path, { ...opts, token: sesi.token }))
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) keluar()
       throw e

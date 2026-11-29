@@ -102,6 +102,7 @@ const mata = (itemId: string, berhasil: boolean, kemiripan: number) => ({
 });
 await api().post("/api/attempts").set("Authorization", `Bearer ${kid}`).send(mata("t1-a", false, 0.4));
 await api().post("/api/attempts").set("Authorization", `Bearer ${kid}`).send(mata("t1-i", true, 0.6));
+await call("post", "/me/quiz", "/me/quiz", kid, { item: "t1-F", chosen: "t1-w", ms: 2400 });
 await call("post", "/attempts", "/attempts", kid, mata("t1-a", true, 0.92));
 await call("get", "/me/student", "/me/student", kid);
 const shop = await call("get", "/rewards", "/rewards", kid);
@@ -134,6 +135,10 @@ await call("get", "/parents", "/parents", guru);
 
 // ---- Guru: monitoring, AI, PR
 await call("get", "/dashboard/class", "/dashboard/class", guru);
+await call("get", "/dashboard/class/analytics", "/dashboard/class/analytics?days=7", guru);
+await call("get", "/dashboard/class/report-link", "/dashboard/class/report-link", guru);
+// PDF: isinya biner, jadi contohnya cukup keterangan.
+examples["get /dashboard/class/report.pdf"] = { request: undefined, status: 200, response: "(berkas PDF, content-type application/pdf)" };
 await call("get", "/dashboard/students/:id", `/dashboard/students/${raka.id}`, guru);
 await call("get", "/dashboard/students/:id/chart", `/dashboard/students/${raka.id}/chart`, guru);
 await call("get", "/dashboard/class/sounds", "/dashboard/class/sounds", guru);

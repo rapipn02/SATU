@@ -28,7 +28,7 @@ export function createApp() {
     "/docs",
     swaggerUi.serve,
     swaggerUi.setup(undefined, {
-      customSiteTitle: "SATU API",
+      customSiteTitle: "RupaKata API",
       customCss: DOCS_CSS,
       swaggerOptions: {
         url: "/openapi.json",

@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { api, urlServer } from '../api'
 import type { ItemLatihan } from './data'
 import { gambarCermin, rasioDariTitik, RASIO_MULUT_BAWAAN } from '../cermin'
-import { bacaModel, layakDipakai, TEKS_PETUNJUK, type Bunyi, type Keadaan, type Mata, type Petunjuk } from '../mata'
+import { bacaModel, layakDipakai, TEKS_PETUNJUK, type Bunyi, type Keadaan, type Kesiapan, type Mata, type Petunjuk } from '../mata'
 import { getMata } from '../mata-session'
+import { kodeLampu, kondisiKirim, LampuKesiapan } from '../LampuKesiapan'
 import { ceritaGagal, type Hitung } from '../screens/MariBerlatih'
 
 // Latihan di rumah (orang tua) tetap menilai bentuk bibir saja; web siswa memakai mikrofon.
@@ -73,6 +74,8 @@ export function Latihan({ token, items, onKembali }: { token: string; items: Ite
   const [toast, setToast] = useState<DataToast>(null)
   const [hasil, setHasil] = useState<HasilServer | null>(null)
   const [streak, setStreak] = useState<number | null>(null)
+  const [lampu, setLampu] = useState('')
+  const kesiapanRef = useRef<Kesiapan | null>(null)
   const item = items[ke]
 
   // Kamera + model Mata menyala saat layar dibuka, mati saat keluar.
@@ -90,6 +93,8 @@ export function Latihan({ token, items, onKembali }: { token: string; items: Ite
           if (kanvas.current && video.current) {
             gambarCermin(kanvas.current, video.current, { titik: f.titik, target: targetRef.current, keadaan: keadaanRef.current, rasioMulut: rasioTersimpan })
           }
+          setLampu(kodeLampu(f.kesiapan))
+          kesiapanRef.current = f.kesiapan
         })
         const tersimpan = await api<{ model: unknown }>('/me/calibration', { token }).catch(() => ({ model: null }))
         const model = bacaModel(tersimpan.model)
@@ -146,7 +151,7 @@ export function Latihan({ token, items, onKembali }: { token: string; items: Ite
       setKemiripan(h.kemiripan)
       const res = await api<HasilServer>('/attempts', {
         token,
-        body: { itemId: item.id, homeworkItemId: item.tugasItemId, berhasil: h.berhasil, langkah_tercapai: h.langkah_tercapai, durasi_ms: h.durasi_ms, kemiripan: h.kemiripan },
+        body: { itemId: item.id, homeworkItemId: item.tugasItemId, berhasil: h.berhasil, langkah_tercapai: h.langkah_tercapai, durasi_ms: h.durasi_ms, kemiripan: h.kemiripan, kondisi: kondisiKirim(kesiapanRef.current) },
       })
       if (res.correct) {
         if (mata.model) void api('/me/calibration', { token, method: 'PUT', body: mata.model }).catch(() => {})
@@ -194,6 +199,7 @@ export function Latihan({ token, items, onKembali }: { token: string; items: Ite
               <video ref={video} playsInline muted />
               <canvas ref={kanvas} className="lapisan-bibir" />
               <span className="m-lencana">📷 {kamera === 'siap' ? 'Cermin Ajaib Aktif' : 'Menyalakan kamera…'}</span>
+              <LampuKesiapan kode={lampu} />
               {keadaan && <span className="m-arahan">{arahan(keadaan)}</span>}
             </div>
             {kamera === 'ditolak' && (

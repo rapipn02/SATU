@@ -24,7 +24,7 @@ function loadExamples(): Record<string, Example> {
 }
 
 const GUIDE = `
-API untuk **SATU (Sahabat Tunarungu)**. Satu backend dipakai oleh 3 aplikasi; endpoint dikelompokkan per aplikasi di bawah.
+API untuk **RupaKata**. Satu backend dipakai oleh 3 aplikasi; endpoint dikelompokkan per aplikasi di bawah.
 
 ### Cara pakai halaman ini
 1. Buka endpoint **login** di kotak aplikasimu, klik **Try it out**, isi body, lalu **Execute**.
@@ -167,7 +167,7 @@ export function openApiDocument() {
 
   return {
     openapi: "3.1.0",
-    info: { title: "SATU API", version: "0.2.0", description: GUIDE },
+    info: { title: "RupaKata API", version: "0.2.0", description: GUIDE },
     tags: Object.values(TAGS).map((name) => ({ name, description: TAG_DESCRIPTIONS[name] })),
     components: {
       securitySchemes: { bearer: { type: "http", scheme: "bearer", bearerFormat: "JWT" } },

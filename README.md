@@ -1,4 +1,4 @@
-# SATU — Sahabat Tunarungu
+# RupaKata — Kata yang bisa dilihat
 
 | Folder | Isi |
 |---|---|

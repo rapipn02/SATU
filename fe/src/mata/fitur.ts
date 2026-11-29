@@ -84,6 +84,15 @@ export const FAKTOR_SEMPIT = 2;
 /** Penyempitan mulut yang dianggap wajar per satuan rahang terbuka. */
 export const PENYEMPITAN_RAHANG = 0.25;
 
+/** Batas bar kedekatan: di bawah MIN terlalu jauh, di atas MAKS wajah terpotong. */
+export const KEDEKATAN = { min: MIN_TINGGI_WAJAH, maks: 0.8 } as const;
+
+/** Tinggi wajah dibagi tinggi gambar (0-1+), untuk bar kedekatan. */
+export function kedekatanWajah(daftar: readonly Titik[], lebar: number, tinggi: number): number {
+  if (tinggi === 0) return 0;
+  return jarak(titik(daftar, DAHI), titik(daftar, DAGU), lebar, tinggi) / tinggi;
+}
+
 /** Wajah cukup dekat dan cukup menghadap kamera untuk dinilai. */
 export function posisiWajah(daftar: readonly Titik[], lebar: number, tinggi: number): PosisiWajah {
   const tinggiWajah = jarak(titik(daftar, DAHI), titik(daftar, DAGU), lebar, tinggi);

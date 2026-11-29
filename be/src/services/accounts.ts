@@ -83,6 +83,7 @@ export interface NewStudent {
   nickname: string;
   parentWhatsapp?: string;
   birthDate?: string;
+  hearingAidSince?: string;
   photoUrl?: string;
   picturePassword: number[];
   classroomId?: string;
@@ -103,8 +104,8 @@ export async function insertStudent(
   prepared: { classroomId: string; pinHash: string },
 ): Promise<StudentCard & { parentWhatsapp: string | null }> {
   const { rows } = await q.query<StudentCard & { parentWhatsapp: string | null }>(
-    `insert into students as s (classroom_id, nickname, parent_whatsapp, birth_date, photo_url, picture_password_hash)
-     values ($1, $2, $3, $4, $5, $6)
+    `insert into students as s (classroom_id, nickname, parent_whatsapp, birth_date, photo_url, picture_password_hash, hearing_aid_since)
+     values ($1, $2, $3, $4, $5, $6, $7)
      returning ${STUDENT_CARD}, s.parent_whatsapp as "parentWhatsapp"`,
     [
       prepared.classroomId,
@@ -113,6 +114,7 @@ export async function insertStudent(
       input.birthDate ?? null,
       input.photoUrl ?? null,
       prepared.pinHash,
+      input.hearingAidSince ?? null,
     ],
   );
   return rows[0];
@@ -122,15 +124,21 @@ export async function insertStudent(
 export async function updateStudent(
   teacherId: string,
   studentId: string,
-  input: { nickname?: string; photoUrl?: string | null },
+  input: { nickname?: string; photoUrl?: string | null; birthDate?: string | null; hearingAidSince?: string | null },
 ): Promise<StudentCard> {
   await ownedStudent(teacherId, studentId);
   const { rows } = await db().query<StudentCard>(
     `update students s
         set nickname  = coalesce($2, s.nickname),
-            photo_url = case when $3::boolean then $4 else s.photo_url end
+            photo_url = case when $3::boolean then $4 else s.photo_url end,
+            birth_date = case when $5::boolean then $6::date else s.birth_date end,
+            hearing_aid_since = case when $7::boolean then $8::date else s.hearing_aid_since end
       where s.id = $1 returning ${STUDENT_CARD}`,
-    [studentId, input.nickname ?? null, input.photoUrl !== undefined, input.photoUrl ?? null],
+    [
+      studentId, input.nickname ?? null, input.photoUrl !== undefined, input.photoUrl ?? null,
+      input.birthDate !== undefined, input.birthDate ?? null,
+      input.hearingAidSince !== undefined, input.hearingAidSince ?? null,
+    ],
   );
   return rows[0];
 }

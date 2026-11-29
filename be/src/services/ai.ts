@@ -215,6 +215,7 @@ export async function askAboutChild(
   const ai = await ml("POST", childPath(child.id, "/tanya"), mlAskSchema, {
     body: { nama: child.nickname, pertanyaan: question, pembaca: reader },
     llm: true,
+    simpan: false,
   });
   if (ai) {
     return {

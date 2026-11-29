@@ -96,7 +96,7 @@ const json = (v: unknown, max = 60) => {
 
 // ------------------------------------------------------------------ header + guide
 
-w("# SATU API — dokumentasi lengkap");
+w("# RupaKata API — dokumentasi lengkap");
 w();
 w(`Base URL: \`${BASE}\` · Swagger interaktif: \`https://tunarungu.neotelemetri.id/docs\``);
 w();

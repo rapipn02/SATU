@@ -7,10 +7,12 @@ import { signDownloadKey, verifyDownloadKey } from "./lib/security";
 import * as s from "./schemas";
 import * as accounts from "./services/accounts";
 import * as ai from "./services/ai";
+import * as analytics from "./services/analytics";
 import * as dashboard from "./services/dashboard";
 import * as homework from "./services/homework";
 import * as parents from "./services/parents";
 import * as practice from "./services/practice";
+import * as quiz from "./services/quiz";
 import * as rewards from "./services/rewards";
 import { classReportPdf } from "./services/report-pdf";
 
@@ -72,6 +74,12 @@ export function apiRouter(): Router {
     method: "get", path: "/levels", tag: TAGS.anak, auth: "student",
     summary: "Peta petualangan: 6 level, tiap item berisi bintang terbaik + tutorialUrl (video). Level terbuka kalau level sebelumnya >= 1 bintang",
     handler: ({ user }) => practice.adventureMap(user.id),
+  });
+  route(r, {
+    method: "post", path: "/me/quiz", tag: TAGS.anak, auth: "student", status: 201,
+    summary: "Tebak Bibir: simpan satu jawaban (video `item`, pilihan anak `chosen`). Benar/salah dihitung server",
+    body: s.quizBody,
+    handler: ({ user, body }) => quiz.answerQuiz(user, body),
   });
   route(r, {
     method: "post", path: "/attempts", tag: TAGS.anak, auth: "student", status: 201,
@@ -148,6 +156,12 @@ export function apiRouter(): Router {
     summary: "Monitoring sekelas: total + ringkasan per anak",
     query: s.classroomQuery,
     handler: ({ user, query }) => dashboard.classOverview(user.id, query.classroomId),
+  });
+  route(r, {
+    method: "get", path: "/dashboard/class/analytics", tag: TAGS.guru, auth: "teacher",
+    summary: "Pantauan sekelas untuk grafik: tren harian, ringkasan per anak, lama di tiap level, penguasaan bunyi, anak yang perlu perhatian",
+    query: s.analyticsQuery,
+    handler: ({ user, query }) => analytics.classAnalytics(user.id, query.classroomId, query.days),
   });
   route(r, {
     method: "get", path: "/dashboard/class/sounds", tag: TAGS.guru, auth: "teacher",
