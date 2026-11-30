@@ -1,3 +1,26 @@
+# Repo hanya berisi fe, be, aisatu-main (layanan AI), dan README.
+/*
+!/.gitignore
+!/README.md
+!/fe/
+!/be/
+!/aisatu-main/
+
+# Arsip dan bungkusan upload
+*.zip
+*.tgz
+*.tar.gz
+*.rar
+
+# Dokumen markdown: hanya README
+*.md
+!README.md
+
+# Rahasia (.env.example dan .env.production tidak berisi rahasia, tetap ikut)
+.env
+.env.*
+!.env.example
+!.env.production
 
 # DB lokal (npm run dev:lokal)
 .data/

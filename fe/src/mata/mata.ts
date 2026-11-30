@@ -38,10 +38,14 @@ export interface FrameMata {
   fitur: Fitur | null;
   suara: boolean;
   rms: number;
+  /** Zero-crossing rate 0-1: tinggi = desis/derau, rendah = bernada atau gemuruh. */
+  zcr: number;
   /** Ada hembusan napas (desis tanpa nada), untuk "h". */
   napas: boolean;
   /** Kenyaringan minimal agar dianggap bersuara (dari kalibrasi kebisingan ruangan). */
   ambangSuara: number;
+  /** Kenyaringan minimal agar dianggap hembusan napas (lebih rendah dari ambangSuara). */
+  ambangNapas: number;
   /**
    * Titik bibir dan sudut mata, koordinat 0-1 terhadap video (belum dicerminkan).
    * null kalau wajah tidak terlihat. Hanya untuk digambar; tidak dipakai menilai.
@@ -187,7 +191,7 @@ export class Mata {
     const hasil = this.penanda.detectForVideo(video, kini);
     const titik = hasil.faceLandmarks[0];
     const kategori = hasil.faceBlendshapes[0]?.categories;
-    const { ada, rms, napas } = this.suara.adaSuara(kini);
+    const { ada, rms, zcr, napas } = this.suara.adaSuara(kini);
 
     if (kini - this.tCahaya > 500) {
       this.tCahaya = kini;
@@ -213,7 +217,7 @@ export class Mata {
       }
     }
     const frame: FrameMata = {
-      t: kini, posisi, fitur, suara: ada, rms, napas, ambangSuara: this.suara.penentu.ambang,
+      t: kini, posisi, fitur, suara: ada, rms, zcr, napas, ambangSuara: this.suara.penentu.ambang, ambangNapas: this.suara.penentu.ambangNapas,
       titik: titik ? Object.fromEntries(INDEKS_TAMPIL.map((i) => [i, { x: titik[i]!.x, y: titik[i]!.y }])) : null,
       kesiapan: {
         cahaya: this.cahaya,

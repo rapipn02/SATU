@@ -40,7 +40,10 @@ export type Hitung = { jeda: number; bentuk: number; suara: number }
 
 /** Pesan saat akurasi di bawah 50%: apa kesalahannya dan cara memperbaikinya (tanpa pop up bintang). */
 export function ceritaGagal(akurasi: number, hitung: Hitung, petunjuk: Record<string, number>, bunyi: Bunyi | null): string {
-  const awal = `✗ Akurasimu ${akurasi}%, belum mencapai 50%, jadi belum dapat bintang. `
+  // Gagal bisa karena akurasi < 50% ATAU target belum tercapai (mis. "h" tanpa hembusan napas).
+  const awal = akurasi < 50
+    ? `✗ Akurasimu ${akurasi}%, belum mencapai 50%, jadi belum dapat bintang. `
+    : `✗ Akurasimu ${akurasi}%, tapi bunyinya belum selesai, jadi belum dapat bintang. `
   const [dominan] = (Object.entries(hitung) as [keyof Hitung, number][]).sort((a, b) => b[1] - a[1])[0]
   if (dominan === 'jeda' && hitung.jeda > 0) {
     return `${awal}Kesalahan: wajahmu tidak terlihat kamera. Perbaikan: hadap kamera dan jangan tutupi mulut. Ayo ulangi!`
@@ -82,6 +85,7 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
   const [kemiripan, setKemiripan] = useState(0)
   const [fitur, setFitur] = useState<Fitur | null>(null)
   const [suara, setSuara] = useState(0) // kenyaringan / ambang, 1 = cukup keras
+  const [bunyiDebug, setBunyiDebug] = useState('')
   const [lampu, setLampu] = useState('')
   const [pesan, setPesan] = useState<Pesan>(null)
   const [berhasil, setBerhasil] = useState<{ bintang: number; akurasi: number; poin: number } | null>(null)
@@ -104,8 +108,13 @@ export function MariBerlatih({ token, items, onBack }: { token: string; items: L
               titik: f.titik, target: targetRef.current, keadaan: keadaanRef.current, rasioMulut: rasioTersimpan,
             })
           }
-          if (DEBUG) setFitur(f.fitur)
-          setSuara(f.ambangSuara > 0 ? Math.min(2, f.rms / f.ambangSuara) : 0)
+          if (DEBUG) {
+            setFitur(f.fitur)
+            setBunyiDebug(`rms ${f.rms.toFixed(4)} (napas>${f.ambangNapas.toFixed(4)} suara>${f.ambangSuara.toFixed(4)})\nzcr ${f.zcr.toFixed(3)}  napas ${f.napas ? 'YA' : '-'}`)
+          }
+          // Untuk "h"/desis, bar diukur terhadap ambang napas supaya garis batasnya jujur.
+          const ambang = NAPAS.includes(targetRef.current as Bunyi) ? f.ambangNapas : f.ambangSuara
+          setSuara(ambang > 0 ? Math.min(2, f.rms / ambang) : 0)
           setLampu(kodeLampu(f.kesiapan))
           kesiapanRef.current = f.kesiapan
         })
@@ -249,7 +258,9 @@ celah  ${fitur.celah.toFixed(3)}
 gulung ${(fitur.gulung ?? 0).toFixed(2)}` : "wajah tidak terbaca"}{`
 
 o: bulat>=${AMBANG_BAWAAN.o.bulatMin} rahang ${AMBANG_BAWAAN.o.rahangMin}-${AMBANG_BAWAAN.o.rahangMaks}
-u: bulat>=${AMBANG_BAWAAN.u.bulatMin} rahang<${AMBANG_BAWAAN.u.rahangMaks}`}</pre>
+u: bulat>=${AMBANG_BAWAAN.u.bulatMin} rahang<${AMBANG_BAWAAN.u.rahangMaks}
+
+${bunyiDebug}`}</pre>
               )}
               {!TANPA_SUARA && siap && !mic && <span className="peringatan-mic">Mikrofon tidak aktif: suara tidak bisa dinilai.</span>}
             </div>

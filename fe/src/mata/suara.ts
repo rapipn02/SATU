@@ -35,7 +35,10 @@ export interface OpsiSuara {
 }
 
 export const OPSI_SUARA: OpsiSuara = {
-  faktor: 2.5, ambangMin: 0.015, tahanMs: 150, faktorNapas: 1.6, ambangNapasMin: 0.006, zcrNapas: 0.12,
+  // Kenyaringan napas kembali 1.6 / 0.006 (1.25 / 0.004 membuat napas hidung lulus sebagai "h").
+  // ponytail: syarat ZCR dimatikan (0) karena hembusan ke mikrofon laptop jadi derau rendah (ZCR kecil)
+  // dan selalu ditolak; akibatnya "haa" bersuara juga lulus sebagai "h". Naikkan lagi kalau ada data nyata.
+  faktor: 2.5, ambangMin: 0.015, tahanMs: 150, faktorNapas: 1.6, ambangNapasMin: 0.006, zcrNapas: 0,
 };
 
 /** Memutuskan ada suara atau tidak dari nilai kenyaringan. Tanpa Web Audio, jadi bisa diuji. */
@@ -133,10 +136,10 @@ export class DeteksiSuara {
     return rata;
   }
 
-  adaSuara(t: number): { ada: boolean; rms: number; napas: boolean } {
+  adaSuara(t: number): { ada: boolean; rms: number; zcr: number; napas: boolean } {
     const rms = this.rms();
     const zcr = this.penyangga ? hitungZcr(this.penyangga) : 0;
-    return { ada: this.penentu.perbarui(rms, t), rms, napas: this.penentu.napas(rms, zcr, t) };
+    return { ada: this.penentu.perbarui(rms, t), rms, zcr, napas: this.penentu.napas(rms, zcr, t) };
   }
 
   async berhenti(): Promise<void> {
